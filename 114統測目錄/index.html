@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>114 統測英文 練功房</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#0b2447;font-family:-apple-system,"Segoe UI",Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#111}
+main{max-width:520px;margin:auto;padding:14px 12px calc(20px + env(safe-area-inset-bottom))}
+h1{color:#fff;font-size:22px;margin:6px 0 2px;text-align:center}.hi{color:#cbd5e1;text-align:center;font-size:14px;min-height:20px;margin-bottom:6px}
+h2{color:#ffd23f;font-size:16px;margin:16px 4px 6px}
+a.c,.c.soon{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:11px 14px;margin:7px 0;text-decoration:none;color:#111;font-weight:800;font-size:17px;line-height:1.3;min-height:56px;border:3px solid transparent}
+a.c small,.c.soon small{display:block;font-weight:600;font-size:13px;color:#444}
+a.c:active{border-color:#ea580c}a.c.done{background:#bbf7d0}.c.soon{background:#334155;color:#94a3b8;border:3px dashed #64748b}.c.soon small{color:#94a3b8}
+.b{font-size:13px;white-space:nowrap;font-weight:800;color:#166534}.c.soon .b{color:#94a3b8}
+.note{color:#94a3b8;font-size:13px;text-align:center;margin-top:14px;line-height:1.5}
+</style></head><body><main>
+<h1>114 統測英文 練功房</h1><div class="hi" id="hi"></div>
+<h2>① 先打底</h2>
+<a class="c" href="../114單字對話_1-20/"><span>字彙・對話<small>第 1–20 題</small></span><span class="b">▶</span></a>
+<h2>② 克漏字</h2>
+<div class="c soon"><span>克漏字<small>第 21–28 題</small></span><span class="b">準備中</span></div>
+<h2>③ 閱讀測驗</h2>
+<a class="c" id="women" href="../114閱讀_29-30/"><span>女性科學家<small>第 29–30 題・漫畫闖關</small></span><span class="b">▶</span></a>
+<a class="c" id="plan" href="../114閱讀_31-32/"><span>手機資費方案<small>第 31–32 題・漫畫闖關</small></span><span class="b">▶</span></a>
+<a class="c" id="typhoon" href="../114閱讀33-35/"><span>颱風統計圖表<small>第 33–35 題・互動表格</small></span><span class="b">▶</span></a>
+<a class="c" id="super" href="../114閱讀36-38/"><span>超級電腦出任務<small>第 36–38 題・漫畫闖關</small></span><span class="b">▶</span></a>
+<a class="c" id="orchid" href="../114閱讀39-42/"><span>經營蘭花園<small>第 39–42 題・漫畫闖關</small></span><span class="b">▶</span></a>
+<p class="note">用手機做:先填一次班級、座號、姓名,其他頁面會自動帶入。<br>做完的闖關,成績單截圖給老師。</p>
+</main><script>
+try{const w=JSON.parse(localStorage.getItem('ecigWho'));if(w&&w.n){document.getElementById('hi').textContent=w.c+'　'+w.n+' 號　'+w.m;
+for(const id of ['women','plan','typhoon','super','orchid']){if(localStorage.getItem(id+'Res:'+w.c+'|'+w.n+'|'+w.m)){const a=document.getElementById(id);a.classList.add('done');a.querySelector('.b').textContent='✅ 做過';}}}}catch(e){}
+</script></body></html>
