@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>⚡ 統測充電站|114 字彙・對話</title>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;font-size:18px;line-height:1.6;color:#0f172a;background:linear-gradient(180deg,#0b2447 0%,#19376d 55%,#0b2447 100%);min-height:100vh;background-attachment:fixed}
+#wrap{max-width:520px;margin:0 auto;padding:14px 14px 40px}
+h1,h2,h3{margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;padding:14px 18px;min-height:52px;color:#0f172a;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18);transition:transform .08s}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn{background:#ffd23f;font-weight:800;font-size:20px}
+.btn.cyan{background:#22d3ee}
+.btn.green{background:#4ade80}
+.btn.block{display:block;width:100%}
+.ghost{background:rgba(255,255,255,.14);color:#fff;box-shadow:none;min-height:44px;padding:8px 14px;font-size:16px}
+.card{background:#fff;border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.card.soft{background:#f8fafc}
+.title{color:#fff;text-align:center;margin:8px 0 4px;font-size:26px;font-weight:900;letter-spacing:1px}
+.sub{color:#cfe3ff;text-align:center;font-size:16px;margin-bottom:8px}
+.bolt{color:#ffd23f}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,select{width:100%;font:inherit;font-size:20px;padding:12px 14px;border-radius:14px;border:3px solid #cbd5e1;background:#fff}
+input:focus,select:focus{outline:none;border-color:#22d3ee}
+.warn{background:#fff3cd;border-left:6px solid #f59e0b;padding:10px 12px;border-radius:12px;font-size:16px;margin:10px 0}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.hello{color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hello b{color:#ffd23f}
+.badge{display:inline-block;background:#ffd23f;color:#0b2447;border-radius:999px;padding:2px 14px;font-weight:900}
+.stat{display:flex;gap:8px;margin:10px 0}
+.stat div{flex:1;background:rgba(255,255,255,.12);color:#fff;border-radius:16px;padding:8px 6px;text-align:center;font-size:14px}
+.stat b{display:block;font-size:22px;color:#ffd23f}
+.menu button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:10px 0;padding:16px;font-size:20px;font-weight:800}
+.menu button small{display:block;font-weight:500;font-size:14px;color:#475569}
+.menu .ic{font-size:34px}
+.lock{opacity:.5}
+.qhead{display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:800;gap:8px}
+.score{background:#ffd23f;color:#0b2447;border-radius:999px;padding:2px 14px}
+.streak{min-height:30px;text-align:center;color:#ffd23f;font-weight:900;font-size:18px}
+.battery{position:relative;height:30px;background:#e2e8f0;border:4px solid #fff;border-radius:10px;margin:4px 14px 12px 0}
+.battery:after{content:"";position:absolute;right:-12px;top:5px;width:8px;height:12px;background:#fff;border-radius:0 4px 4px 0}
+.battery i{display:block;height:100%;width:100%;background:#4ade80;border-radius:4px;transition:width .1s linear,background .3s}
+.battery i.mid{background:#facc15}
+.battery i.low{background:#fb923c}
+.qbox{background:#fff;border-radius:20px;padding:16px;font-size:21px;line-height:1.7}
+.qbox .inst{font-size:15px;color:#475569;margin-bottom:6px;font-weight:700}
+.blank{display:inline-block;min-width:90px;border-bottom:4px solid #0ea5e9;margin:0 4px;text-align:center}
+.fill{background:#bbf7d0;border-radius:8px;padding:0 6px}
+u{text-decoration:none;border-bottom:4px solid #f43f5e;font-weight:800}
+.tools{display:flex;gap:10px;margin:10px 0}
+.tools button{flex:1;font-size:16px;min-height:46px;padding:8px}
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;font-size:21px;font-weight:700;padding:14px 16px;border:3px solid #cbd5e1;min-height:62px}
+.opt .L{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#0b2447;color:#fff;font-size:16px;flex:none}
+.opt small{display:block;font-weight:500;font-size:14px;color:#64748b}
+.opt.ok{background:#bbf7d0;border-color:#16a34a;animation:pop .35s}
+.opt.no{background:#fecaca;border-color:#ef4444;animation:shake .3s}
+.fb{border-radius:20px;padding:14px;margin:10px 0;background:#fff;font-size:17px}
+.fb .head{font-weight:900;font-size:22px;margin-bottom:4px}
+.fb .good{color:#15803d}.fb .bad{color:#b91c1c}
+.fb ul{padding-left:20px;margin:6px 0}
+.hintbox{background:#e0f2fe;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:17px}
+.big{font-size:40px;font-weight:900;color:#0b2447;line-height:1.2}
+.pos{color:#475569;font-size:18px}
+.spk{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#22d3ee;font-size:26px;padding:0;min-height:0;flex:none}
+.spk.huge{width:96px;height:96px;font-size:44px}
+.chunk{background:#fef9c3;border-radius:14px;padding:10px 12px;margin:10px 0;font-size:20px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chips span{display:inline-block;background:#e2e8f0;border-radius:999px;padding:2px 12px;margin:2px;font-size:15px}
+.hook{background:#ede9fe;border-radius:14px;padding:10px 12px;margin:10px 0;font-size:17px}
+.flip{width:100%;text-align:left;margin:6px 0;background:#f1f5f9;border:3px dashed #94a3b8;font-size:18px;box-shadow:none}
+.flip.open{background:#fff;border:3px solid #cbd5e1}
+.flip .w{font-weight:900;font-size:22px}
+.gate{font-size:15px;color:#b45309;text-align:center;min-height:24px;margin:6px 0}
+.bub{max-width:88%;padding:10px 14px;border-radius:18px;margin:8px 0;font-size:19px;position:relative}
+.bub .who{font-size:13px;font-weight:800;color:#64748b;display:block}
+.bub.L{background:#e2e8f0;border-bottom-left-radius:4px;margin-right:auto}
+.bub.R{background:#bae6fd;border-bottom-right-radius:4px;margin-left:auto}
+.bub.clue{outline:4px solid #facc15}
+.bub .zh{display:none;font-size:15px;color:#334155;border-top:1px dashed #94a3b8;margin-top:4px;padding-top:4px}
+.bub.show .zh{display:block}
+.bub.blur .t{filter:blur(7px);user-select:none}
+.bub.empty{background:#fff;border:3px dashed #0ea5e9}
+.leg{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;margin:6px 0}
+.leg span,.chip{display:inline-block;border-radius:8px;padding:1px 8px}
+.lv0{background:#e2e8f0;color:#64748b}.lv1{background:#fde68a}.lv2{background:#bbf7d0}.lv3{background:#4ade80;font-weight:800}
+.grid{display:grid;grid-template-columns:34px repeat(4,1fr);gap:4px;margin:4px 0;font-size:14px;align-items:center}
+.grid .chip{text-align:center;padding:3px 1px;font-size:11.5px;letter-spacing:-.2px;line-height:1.3;overflow-wrap:anywhere}
+.grid.d{grid-template-columns:repeat(5,1fr)}
+.rep{background:#fff;border-radius:18px;padding:14px;border:4px solid #ffd23f}
+.rep h2{text-align:center;font-size:22px}
+.rep table{width:100%;border-collapse:collapse;font-size:16px}
+.rep td{padding:3px 4px;border-bottom:1px solid #e2e8f0}
+.rep td:last-child{text-align:right;font-weight:800}
+.sum{text-align:center}
+.sum .num{font-size:56px;font-weight:900;color:#0b2447}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0b2447;color:#fff;padding:10px 18px;border-radius:999px;z-index:9;font-size:16px}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style></head>
+<body><div id="wrap"><div id="app"></div></div>
+<script>/* ===== 114 統測英文 第1–20題 題庫(原卷文字,答案依公告參考答案) ===== */
+const V = [
+ {
+  "q": 1,
+  "en": "This child is using colored chalks to ___ pictures on a blank piece of paper.",
+  "zh": "這個孩子正用彩色粉筆在一張白紙上畫圖。",
+  "syn": null,
+  "chunkQ": "to ___ pictures",
+  "chunkAns": "to draw pictures",
+  "chunkZh": "畫圖",
+  "clue": "colored chalks / a blank piece of paper",
+  "hook": "看到 pictures(圖)和 chalks(粉筆),動作就是 draw。電子科:draw a circuit = 畫電路圖。",
+  "opts": [
+   {
+    "w": "draw",
+    "pos": "v.",
+    "zh": "畫",
+    "why": "✔ draw pictures = 畫圖。"
+   },
+   {
+    "w": "heat",
+    "pos": "v.",
+    "zh": "加熱",
+    "why": "加熱和畫圖無關。"
+   },
+   {
+    "w": "mail",
+    "pos": "v.",
+    "zh": "郵寄",
+    "why": "mail pictures 是「寄照片」,用不到粉筆。"
+   },
+   {
+    "w": "type",
+    "pos": "v.",
+    "zh": "打字",
+    "why": "type 是用鍵盤打字,不是用粉筆畫。"
+   }
+  ],
+  "ans": 0
+ },
+ {
+  "q": 2,
+  "en": "The room was so ___ that I couldn't even find space for these new chairs.",
+  "zh": "房間太擠了,我甚至找不到地方放這些新椅子。",
+  "syn": null,
+  "chunkQ": "The room was so ___",
+  "chunkAns": "The room was so crowded",
+  "chunkZh": "房間太擠了",
+  "clue": "couldn't find space",
+  "hook": "crowd 是「人群」,crowded = 塞滿人或東西的。",
+  "opts": [
+   {
+    "w": "available",
+    "pos": "adj.",
+    "zh": "可用的、有空的",
+    "why": "如果房間 available,就可以用,和「沒地方」不合。"
+   },
+   {
+    "w": "crowded",
+    "pos": "adj.",
+    "zh": "擁擠的",
+    "why": "✔ 找不到空間放椅子,因為太擠。"
+   },
+   {
+    "w": "empty",
+    "pos": "adj.",
+    "zh": "空的",
+    "why": "空房間一定有地方放椅子。"
+   },
+   {
+    "w": "positive",
+    "pos": "adj.",
+    "zh": "正面的、樂觀的",
+    "why": "positive 形容態度,不形容房間空間。"
+   }
+  ],
+  "ans": 1
+ },
+ {
+  "q": 3,
+  "en": "Many people have climbed the main ___ of Mount Jade in Taiwan, which is the highest point on the island.",
+  "zh": "很多人爬過台灣玉山的主峰,那是全島最高點。",
+  "syn": null,
+  "chunkQ": "the main ___ of Mount Jade",
+  "chunkAns": "the main peak of Mount Jade",
+  "chunkZh": "玉山主峰",
+  "clue": "highest point",
+  "hook": "peak 就是最高點。電子科:peak voltage = 峰值電壓。",
+  "opts": [
+   {
+    "w": "base",
+    "pos": "n.",
+    "zh": "底部、基地",
+    "why": "base 是最低的地方,和 highest point 相反。"
+   },
+   {
+    "w": "peak",
+    "pos": "n.",
+    "zh": "山峰、最高點",
+    "why": "✔ 最高點就是 peak。"
+   },
+   {
+    "w": "shore",
+    "pos": "n.",
+    "zh": "海岸",
+    "why": "shore 在海邊,不是山頂。"
+   },
+   {
+    "w": "valley",
+    "pos": "n.",
+    "zh": "山谷",
+    "why": "valley 是低的地方。"
+   }
+  ],
+  "ans": 1
+ },
+ {
+  "q": 4,
+  "en": "After looking at his grandfather's ___ on the wall, John was happy to discover that his grandfather and he really looked alike.",
+  "zh": "看著牆上祖父的肖像,John 很高興發現自己和祖父長得很像。",
+  "syn": null,
+  "chunkQ": "his grandfather's ___ on the wall",
+  "chunkAns": "his grandfather's portrait on the wall",
+  "chunkZh": "牆上祖父的肖像",
+  "clue": "on the wall / looked alike",
+  "hook": "掛在牆上、能看出長相的就是 portrait。手機的「人像模式」就是 Portrait。",
+  "opts": [
+   {
+    "w": "cattle",
+    "pos": "n.",
+    "zh": "牛群",
+    "why": "牛不會掛在牆上。"
+   },
+   {
+    "w": "jewelry",
+    "pos": "n.",
+    "zh": "珠寶",
+    "why": "看珠寶看不出長得像不像。"
+   },
+   {
+    "w": "portrait",
+    "pos": "n.",
+    "zh": "肖像",
+    "why": "✔ 看肖像才知道長得像。"
+   },
+   {
+    "w": "whistle",
+    "pos": "n.",
+    "zh": "哨子",
+    "why": "哨子和長相無關。"
+   }
+  ],
+  "ans": 2
+ },
+ {
+  "q": 5,
+  "en": "It is risky for people to touch plants in rainforests because some plants can be ___ to humans.",
+  "zh": "碰雨林裡的植物很危險,因為有些植物對人有毒。",
+  "syn": null,
+  "chunkQ": "can be ___ to humans",
+  "chunkAns": "can be poisonous to humans",
+  "chunkZh": "可能對人有毒",
+  "clue": "risky / touch plants",
+  "hook": "poison(毒)+ ous = 有毒的。危險(risky)的植物就是有毒。",
+  "opts": [
+   {
+    "w": "fashionable",
+    "pos": "adj.",
+    "zh": "時尚的",
+    "why": "時尚不會讓人有危險。"
+   },
+   {
+    "w": "jealous",
+    "pos": "adj.",
+    "zh": "嫉妒的",
+    "why": "嫉妒是人的情緒。"
+   },
+   {
+    "w": "poisonous",
+    "pos": "adj.",
+    "zh": "有毒的",
+    "why": "✔ 有毒,所以碰了有風險。"
+   },
+   {
+    "w": "reasonable",
+    "pos": "adj.",
+    "zh": "合理的",
+    "why": "和危險無關。"
+   }
+  ],
+  "ans": 2
+ },
+ {
+  "q": 6,
+  "en": "Governments have the ___ to punish people who drink and drive.",
+  "zh": "政府有權力處罰酒駕的人。",
+  "syn": null,
+  "chunkQ": "have the ___ to punish",
+  "chunkAns": "have the authority to punish",
+  "chunkZh": "有權力處罰",
+  "clue": "Governments / punish",
+  "hook": "authority = 權力。the authorities 也指「有關當局」。",
+  "opts": [
+   {
+    "w": "authority",
+    "pos": "n.",
+    "zh": "權力",
+    "why": "✔ 政府有權力處罰。"
+   },
+   {
+    "w": "bargain",
+    "pos": "n.",
+    "zh": "便宜貨、交易",
+    "why": "bargain 是買東西撿便宜。"
+   },
+   {
+    "w": "courtesy",
+    "pos": "n.",
+    "zh": "禮貌",
+    "why": "處罰人靠的不是禮貌。"
+   },
+   {
+    "w": "infection",
+    "pos": "n.",
+    "zh": "感染",
+    "why": "感染和處罰無關。"
+   }
+  ],
+  "ans": 0
+ },
+ {
+  "q": 7,
+  "en": "During the night, the sensor lights in the park will turn on by themselves ___ when someone is passing by.",
+  "zh": "晚上有人經過時,公園的感應燈會自己自動亮起。",
+  "syn": null,
+  "chunkQ": "turn on by themselves ___",
+  "chunkAns": "turn on by themselves automatically",
+  "chunkZh": "自己自動亮起",
+  "clue": "sensor lights / by themselves",
+  "hook": "auto = 自己。電子科:automatic(自動的)、sensor(感測器)。",
+  "opts": [
+   {
+    "w": "automatically",
+    "pos": "adv.",
+    "zh": "自動地",
+    "why": "✔ 感應燈自己亮 = 自動地。"
+   },
+   {
+    "w": "organically",
+    "pos": "adv.",
+    "zh": "有機地",
+    "why": "organic 是有機的,和燈無關。"
+   },
+   {
+    "w": "productively",
+    "pos": "adv.",
+    "zh": "有生產力地",
+    "why": "形容工作效率,不形容燈亮。"
+   },
+   {
+    "w": "selfishly",
+    "pos": "adv.",
+    "zh": "自私地",
+    "why": "燈不會自私。"
+   }
+  ],
+  "ans": 0
+ },
+ {
+  "q": 8,
+  "en": "Chen Chieh-hsien (陳傑憲) ___ the WBSC Premier12 2024 MVP (Most Valuable Player) due to his magnificent performance.",
+  "zh": "陳傑憲因為表現優異,脫穎而出成為 2024 世界 12 強棒球賽 MVP。",
+  "syn": null,
+  "chunkQ": "___ the MVP",
+  "chunkAns": "stood out as the MVP",
+  "chunkZh": "脫穎而出成為 MVP",
+  "clue": "MVP / magnificent performance",
+  "hook": "stand out = 站出來、很突出。as = 身分是…。",
+  "opts": [
+   {
+    "w": "was named after",
+    "pos": "phr.",
+    "zh": "以…的名字命名",
+    "why": "be named after 是「用某人名字取名」。"
+   },
+   {
+    "w": "made fun of",
+    "pos": "phr.",
+    "zh": "取笑",
+    "why": "表現好不是取笑別人。"
+   },
+   {
+    "w": "was in charge of",
+    "pos": "phr.",
+    "zh": "負責管理",
+    "why": "他是得獎,不是管理獎項。"
+   },
+   {
+    "w": "stood out as",
+    "pos": "phr.",
+    "zh": "脫穎而出成為",
+    "why": "✔ 表現好,所以脫穎而出。"
+   }
+  ],
+  "ans": 3
+ },
+ {
+  "q": 9,
+  "en": "Mary came to me and introduced herself again. <u>Apparently</u>, she thought that I had forgotten her name.",
+  "zh": "Mary 走過來再次自我介紹。顯然她以為我忘了她的名字。",
+  "syn": "Apparently",
+  "chunkQ": "___, she thought that I had forgotten",
+  "chunkAns": "Obviously, she thought that I had forgotten",
+  "chunkZh": "顯然,她以為我忘了",
+  "clue": "introduced herself again",
+  "hook": "apparently = obviously = 看得出來、顯然。",
+  "opts": [
+   {
+    "w": "actively",
+    "pos": "adv.",
+    "zh": "積極地",
+    "why": "形容做事主動,不能表示「看來是」。"
+   },
+   {
+    "w": "entirely",
+    "pos": "adv.",
+    "zh": "完全地",
+    "why": "entirely 是「全部、完全」。"
+   },
+   {
+    "w": "internally",
+    "pos": "adv.",
+    "zh": "內部地",
+    "why": "internal 是內部的。"
+   },
+   {
+    "w": "obviously",
+    "pos": "adv.",
+    "zh": "顯然地",
+    "why": "✔ apparently ≈ obviously。"
+   }
+  ],
+  "ans": 3
+ },
+ {
+  "q": 10,
+  "en": "My sister decided to <u>abandon</u> her old habits and start a fresh chapter in her life.",
+  "zh": "我姐姐決定丟掉舊習慣,展開人生新篇章。",
+  "syn": "abandon",
+  "chunkQ": "to ___ her old habits",
+  "chunkAns": "to give up her old habits",
+  "chunkZh": "戒掉舊習慣",
+  "clue": "old habits / start a fresh chapter",
+  "hook": "give up = 放棄。give up smoking = 戒菸。",
+  "opts": [
+   {
+    "w": "bring about",
+    "pos": "phr.",
+    "zh": "造成",
+    "why": "bring about 是讓事情發生。"
+   },
+   {
+    "w": "carry on",
+    "pos": "phr.",
+    "zh": "繼續",
+    "why": "和「重新開始」相反。"
+   },
+   {
+    "w": "give up",
+    "pos": "phr.",
+    "zh": "放棄",
+    "why": "✔ abandon ≈ give up。"
+   },
+   {
+    "w": "run into",
+    "pos": "phr.",
+    "zh": "偶然遇到",
+    "why": "run into 是巧遇。"
+   }
+  ],
+  "ans": 2
+ }
+];
+
+const D = [
+ {
+  "q": 11,
+  "lines": [
+   {
+    "s": "Dad",
+    "en": "Hey, you're always on your phone!",
+    "zh": "嘿,你一直在滑手機!"
+   },
+   {
+    "s": "Son",
+    "en": "I know. I just like playing games and watching videos.",
+    "zh": "我知道。我就是喜歡玩遊戲、看影片。"
+   },
+   {
+    "s": "Dad",
+    "en": "But if you use the phone too much, you might hurt your eyes.",
+    "zh": "但手機用太多,可能傷眼睛。"
+   },
+   {
+    "s": "Son",
+    "en": "___",
+    "zh": "___"
+   },
+   {
+    "s": "Dad",
+    "en": "Yeah, let's go jogging. It's more fun.",
+    "zh": "對啊,我們去慢跑吧。比較好玩。"
+   }
+  ],
+  "opts": [
+   {
+    "en": "Then I should use it less.",
+    "zh": "那我應該少用一點。",
+    "why": "✔ 爸爸回 Yeah,表示同意兒子要少用手機。"
+   },
+   {
+    "en": "Should I use a new phone?",
+    "zh": "我該換新手機嗎?",
+    "why": "爸爸擔心的是用太久,不是手機舊。"
+   },
+   {
+    "en": "Do you like to watch videos, too?",
+    "zh": "你也喜歡看影片嗎?",
+    "why": "爸爸回 Yeah, let's go jogging,接不上。"
+   },
+   {
+    "en": "So you should play online games.",
+    "zh": "所以你應該玩線上遊戲。",
+    "why": "爸爸怕傷眼,不會同意玩遊戲。"
+   }
+  ],
+  "ans": 0,
+  "clue": 4,
+  "explain": "爸爸說會傷眼睛,兒子接「那我少用一點」,爸爸才回「對啊,去慢跑」。"
+ },
+ {
+  "q": 12,
+  "lines": [
+   {
+    "s": "Lucy",
+    "en": "Do you know that plastics can take 20 years to break down?",
+    "zh": "你知道塑膠可能要 20 年才會分解嗎?"
+   },
+   {
+    "s": "John",
+    "en": "That's awful! We really need to use less plastic.",
+    "zh": "太糟了!我們真的要少用塑膠。"
+   },
+   {
+    "s": "Lucy",
+    "en": "I agree. ___",
+    "zh": "我同意。___"
+   },
+   {
+    "s": "John",
+    "en": "Great idea! I'll try that, too.",
+    "zh": "好主意!我也要試試。"
+   }
+  ],
+  "opts": [
+   {
+    "en": "No wonder I prefer buying plastic containers.",
+    "zh": "難怪我比較愛買塑膠容器。",
+    "why": "和少用塑膠相反。"
+   },
+   {
+    "en": "So I keep using plastic straws for all my drinks.",
+    "zh": "所以我喝飲料都繼續用塑膠吸管。",
+    "why": "和少用塑膠相反。"
+   },
+   {
+    "en": "That's why I always carry my own water bottle.",
+    "zh": "所以我都自己帶水瓶。",
+    "why": "✔ 自己帶水瓶 = 少用塑膠,John 才說好主意。"
+   },
+   {
+    "en": "And I make sure to throw away everything I buy.",
+    "zh": "而且我買的東西一定全丟掉。",
+    "why": "亂丟東西不是好主意。"
+   }
+  ],
+  "ans": 2,
+  "clue": 3,
+  "explain": "John 說「好主意,我也試試」,Lucy 說的一定是減塑的好方法。"
+ },
+ {
+  "q": 13,
+  "lines": [
+   {
+    "s": "Vendor",
+    "en": "These vegetables are chemical free.",
+    "zh": "這些蔬菜沒有農藥化學物。"
+   },
+   {
+    "s": "Customer",
+    "en": "They look great. But what about the eggs? ___",
+    "zh": "看起來很棒。那雞蛋呢?___"
+   },
+   {
+    "s": "Vendor",
+    "en": "Of course! We get them straight from the farm every morning. They are the best.",
+    "zh": "當然!我們每天早上直接從農場拿來,是最好的。"
+   }
+  ],
+  "opts": [
+   {
+    "en": "Are they fresh?",
+    "zh": "新鮮嗎?",
+    "why": "✔ 老闆說每天早上從農場來,是在回答新不新鮮。"
+   },
+   {
+    "en": "How much are they?",
+    "zh": "多少錢?",
+    "why": "問價錢要回數字,不會回 Of course。"
+   },
+   {
+    "en": "Do you plant them?",
+    "zh": "是你種的嗎?",
+    "why": "雞蛋不是種出來的。"
+   },
+   {
+    "en": "How do you cook them?",
+    "zh": "你怎麼煮?",
+    "why": "問煮法不會回 Of course。"
+   }
+  ],
+  "ans": 0,
+  "clue": 2,
+  "explain": "Of course!(當然)+ 每天早上從農場來 → 問的是新不新鮮。"
+ },
+ {
+  "q": 14,
+  "lines": [
+   {
+    "s": "Ken",
+    "en": "The line is too long! Let's cut in line, so we can get into the theater in time.",
+    "zh": "隊伍太長了!我們插隊吧,才能及時進戲院。"
+   },
+   {
+    "s": "July",
+    "en": "No way. ___",
+    "zh": "不行。___"
+   },
+   {
+    "s": "Ken",
+    "en": "OK. Let's go to the back of the line.",
+    "zh": "好吧。我們去排最後面。"
+   }
+  ],
+  "opts": [
+   {
+    "en": "Which theater do you prefer?",
+    "zh": "你喜歡哪間戲院?",
+    "why": "和插隊無關。"
+   },
+   {
+    "en": "Which movie are we going to see?",
+    "zh": "我們要看哪部片?",
+    "why": "和插隊無關。"
+   },
+   {
+    "en": "How much do you pay for two adults?",
+    "zh": "兩個大人你付多少?",
+    "why": "和插隊無關。"
+   },
+   {
+    "en": "How can you even think of doing that?",
+    "zh": "你怎麼會想做那種事?",
+    "why": "✔ 是在罵插隊不對,Ken 才改去排隊。"
+   }
+  ],
+  "ans": 3,
+  "clue": 2,
+  "explain": "No way(不行)後面接責備的話,Ken 才乖乖去排隊。"
+ },
+ {
+  "q": 15,
+  "lines": [
+   {
+    "s": "Dave",
+    "en": "I'm going to a job interview this Thursday. What should I prepare?",
+    "zh": "我週四要去面試,該準備什麼?"
+   },
+   {
+    "s": "Nancy",
+    "en": "A good first impression is important. ___",
+    "zh": "好的第一印象很重要。___"
+   },
+   {
+    "s": "Dave",
+    "en": "For example?",
+    "zh": "例如?"
+   },
+   {
+    "s": "Nancy",
+    "en": "A suit or something formal that looks professional.",
+    "zh": "西裝,或看起來專業的正式服裝。"
+   }
+  ],
+  "opts": [
+   {
+    "en": "You have to dress properly.",
+    "zh": "你必須穿著得體。",
+    "why": "✔ 後面舉例西裝,所以在講穿著。"
+   },
+   {
+    "en": "You need to speak carefully.",
+    "zh": "你說話要小心。",
+    "why": "後面的例子是西裝,不是說話。"
+   },
+   {
+    "en": "You ought to show interest in the pay.",
+    "zh": "你應該表現出對薪水有興趣。",
+    "why": "和西裝無關。"
+   },
+   {
+    "en": "You should ask questions about the job.",
+    "zh": "你應該問工作的問題。",
+    "why": "和西裝無關。"
+   }
+  ],
+  "ans": 0,
+  "clue": 3,
+  "explain": "例子是 suit(西裝)→ 前面講的是穿著 dress。"
+ },
+ {
+  "q": 16,
+  "lines": [
+   {
+    "s": "Anna",
+    "en": "Hey Terry, do you know that Lee Yang (李洋) and Wang Chi-lin (王齊麟) won a gold medal at the Paris Olympics?",
+    "zh": "嘿 Terry,你知道李洋和王齊麟在巴黎奧運拿金牌嗎?"
+   },
+   {
+    "s": "Terry",
+    "en": "Yeah! That makes two gold medals, including the one from the Tokyo Olympics.",
+    "zh": "知道!加上東京奧運那面,總共兩面金牌。"
+   },
+   {
+    "s": "Anna",
+    "en": "Their skills are incredible. And their teamwork is super impressive, too!",
+    "zh": "他們技術超強,默契也很驚人!"
+   },
+   {
+    "s": "Terry",
+    "en": "___",
+    "zh": "___"
+   },
+   {
+    "s": "Anna",
+    "en": "Exactly! That's why badminton is getting more popular in Taiwan these days.",
+    "zh": "沒錯!所以羽球最近在台灣越來越紅。"
+   }
+  ],
+  "opts": [
+   {
+    "en": "They have decided not to work together.",
+    "zh": "他們決定不再搭檔。",
+    "why": "不會讓羽球變熱門。"
+   },
+   {
+    "en": "Some people say their success was just luck.",
+    "zh": "有人說只是運氣好。",
+    "why": "Anna 在稱讚他們,不會回 Exactly。"
+   },
+   {
+    "en": "I believe they don't need to practice anymore.",
+    "zh": "我相信他們不用再練習了。",
+    "why": "和羽球變熱門無關。"
+   },
+   {
+    "en": "I think their success has motivated many people.",
+    "zh": "我覺得他們的成功激勵很多人。",
+    "why": "✔ 激勵很多人 → 羽球變熱門。"
+   }
+  ],
+  "ans": 3,
+  "clue": 4,
+  "explain": "Anna 說「沒錯,所以羽球變熱門」,前一句是「激勵了很多人」。"
+ },
+ {
+  "q": 17,
+  "lines": [
+   {
+    "s": "Mom",
+    "en": "Guess what? A high school student offered his seat to me on the bus today. He's so sweet!",
+    "zh": "你猜怎樣?今天公車上一個高中生讓座給我,真貼心!"
+   },
+   {
+    "s": "Son",
+    "en": "___",
+    "zh": "___"
+   },
+   {
+    "s": "Mom",
+    "en": "That's true, because I'd been working all day and I could hardly keep my eyes open.",
+    "zh": "這倒是,我工作一整天,眼睛快睜不開了。"
+   }
+  ],
+  "opts": [
+   {
+    "en": "Did you say anything?",
+    "zh": "你有說什麼嗎?",
+    "why": "媽媽不會回 That's true。"
+   },
+   {
+    "en": "Maybe you looked tired.",
+    "zh": "也許你看起來很累。",
+    "why": "✔ 媽媽說「沒錯,我累到眼睛睜不開」。"
+   },
+   {
+    "en": "Surely he liked standing.",
+    "zh": "他一定喜歡站著。",
+    "why": "和媽媽很累接不上。"
+   },
+   {
+    "en": "Was he getting off the bus?",
+    "zh": "他是要下車嗎?",
+    "why": "問句,媽媽不會回 That's true。"
+   }
+  ],
+  "ans": 1,
+  "clue": 2,
+  "explain": "That's true + 累到睜不開眼 → 兒子說「你大概看起來很累」。"
+ },
+ {
+  "q": 18,
+  "lines": [
+   {
+    "s": "Housekeeping",
+    "en": "May I help you?",
+    "zh": "需要幫忙嗎?"
+   },
+   {
+    "s": "Mrs. Liu",
+    "en": "Yes. I'm Mrs. Liu. We've just changed rooms, from 706 to 1012. I think I lost my scarf during the move.",
+    "zh": "是的,我是劉太太。我們剛從 706 換到 1012,我想圍巾在搬房間時掉了。"
+   },
+   {
+    "s": "Housekeeping",
+    "en": "I'm sorry. ___",
+    "zh": "很抱歉。___"
+   },
+   {
+    "s": "Mrs. Liu",
+    "en": "It's blue and green, made of silk. Very expensive!",
+    "zh": "藍綠色的,絲質。很貴!"
+   }
+  ],
+  "opts": [
+   {
+    "en": "Where did you lose the scarf?",
+    "zh": "你在哪裡掉的?",
+    "why": "回答是顏色和材質,不是地點。"
+   },
+   {
+    "en": "Which room do you like better?",
+    "zh": "你比較喜歡哪間房?",
+    "why": "回答沒提到房間。"
+   },
+   {
+    "en": "What does your scarf look like?",
+    "zh": "你的圍巾長什麼樣子?",
+    "why": "✔ 回答顏色和材質 = 在描述樣子。"
+   },
+   {
+    "en": "Why did you move to another room?",
+    "zh": "你為什麼換房?",
+    "why": "回答沒提原因。"
+   }
+  ],
+  "ans": 2,
+  "clue": 3,
+  "explain": "回答 blue and green, silk(顏色、材質)→ 問的是長什麼樣子。"
+ },
+ {
+  "q": 19,
+  "lines": [
+   {
+    "s": "Ms. Lee",
+    "en": "Are you an art lover, Johnson?",
+    "zh": "Johnson,你喜歡藝術嗎?"
+   },
+   {
+    "s": "Johnson",
+    "en": "I'm passionate about art. I majored in art history and modern sculpture.",
+    "zh": "我很熱愛藝術。我主修藝術史和現代雕塑。"
+   },
+   {
+    "s": "Ms. Lee",
+    "en": "Impressive! ___",
+    "zh": "真厲害!___"
+   },
+   {
+    "s": "Johnson",
+    "en": "Your focus on modern art matches my background and interests. I'm excited to use what I've learned at this job.",
+    "zh": "貴藝廊專注現代藝術,符合我的背景和興趣。很期待在這份工作發揮所學。"
+   },
+   {
+    "s": "Ms. Lee",
+    "en": "That's great to hear. We'll let you know the outcome as soon as possible.",
+    "zh": "很高興聽你這麼說。我們會盡快通知結果。"
+   }
+  ],
+  "opts": [
+   {
+    "en": "Have you heard the outcome yet?",
+    "zh": "你知道結果了嗎?",
+    "why": "面試還沒結束,結果還沒出來。"
+   },
+   {
+    "en": "Are you majoring in modern history?",
+    "zh": "你主修近代史嗎?",
+    "why": "他已經說過主修什麼。"
+   },
+   {
+    "en": "What's your educational background?",
+    "zh": "你的學歷背景是什麼?",
+    "why": "他剛剛已經回答過主修了。"
+   },
+   {
+    "en": "Why do you want to work at my gallery?",
+    "zh": "你為什麼想在我的藝廊工作?",
+    "why": "✔ Johnson 回答藝廊和他興趣相符,是在說理由。"
+   }
+  ],
+  "ans": 3,
+  "clue": 3,
+  "explain": "Johnson 回答「你們的方向符合我的興趣」→ 問的是為什麼想來這裡工作。"
+ },
+ {
+  "q": 20,
+  "lines": [
+   {
+    "s": "Paul",
+    "en": "I read an article online. It said Thomas Edison (湯瑪斯．愛迪生) didn't actually invent the light bulb. What he did was make it work for homes.",
+    "zh": "我在網路讀到,愛迪生其實沒有發明燈泡,他是讓燈泡能在家裡用。"
+   },
+   {
+    "s": "Jack",
+    "en": "Really? ___",
+    "zh": "真的嗎?___"
+   },
+   {
+    "s": "Paul",
+    "en": "The article said it's Humphry Davy, a scientist. He created the first electric light.",
+    "zh": "文章說是科學家 Humphry Davy,他做出第一個電燈。"
+   }
+  ],
+  "opts": [
+   {
+    "en": "But who finally switched it off?",
+    "zh": "那最後誰把燈關掉?",
+    "why": "回答是發明者,不是關燈的人。"
+   },
+   {
+    "en": "Then who came up with it first?",
+    "zh": "那是誰最先想出來的?",
+    "why": "✔ Paul 回答 Davy 做出第一個電燈。"
+   },
+   {
+    "en": "Who bought the first light bulb anyway?",
+    "zh": "第一顆燈泡是誰買的?",
+    "why": "回答沒提到買。"
+   },
+   {
+    "en": "So who did he really invite to his home?",
+    "zh": "他到底邀請誰到家裡?",
+    "why": "回答沒提到邀請。"
+   }
+  ],
+  "ans": 1,
+  "clue": 2,
+  "explain": "回答是「Davy 做出第一個」→ 問的是誰先想出來的。"
+ }
+];
+</script>
+<script>/* ===== 狀態與儲存 ===== */
+const KEY = 'e114v1:';
+const S = {p:null, d:null, unlock:false, act:'idle', sess:{score:0, rev:0, play:0, v:0, dl:0}, last:Date.now()};
+let tc = 0, timers = [];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain = s => String(s).replace(/<[^>]+>/g,'').replace(/\s*\([^)]*[\u4e00-\u9fff][^)]*\)/g,'').replace(/_{2,}/g,' blank ');
+const pad = n => String(n).padStart(2,'0');
+function today(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function fmtT(s){s=Math.round(s);return Math.floor(s/60)+' 分 '+pad(s%60)+' 秒';}
+function nowStr(){const d=new Date();return d.getFullYear()+'/'+pad(d.getMonth()+1)+'/'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());}
+function pkey(){return KEY+[S.p.cls,S.p.seat,S.p.name].join('|');}
+function save(){try{localStorage.setItem(pkey(),JSON.stringify(S.d));}catch(e){}}
+function newData(){return {words:{},dl:{},rev:{v:{},d:{}},days:{},total:{score:0,rounds:0},set:{limit:30},made:Date.now()};}
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function clearTimers(){timers.forEach(t=>clearInterval(t));timers=[];}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200);}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function render(html){clearTimers();$('#app').innerHTML=html;window.scrollTo(0,0);}
+
+/* 計算練習時間:只在頁面可見、且 90 秒內有操作時才累計 */
+['click','touchstart','keydown'].forEach(e=>document.addEventListener(e,()=>{S.last=Date.now();},{passive:true}));
+setInterval(()=>{
+  if(!S.d||document.visibilityState!=='visible'||Date.now()-S.last>90000)return;
+  if(S.act==='rev'||S.act==='play'){
+    S.sess[S.act]++;
+    const k=today();const dd=S.d.days[k]||(S.d.days[k]={rev:0,play:0});dd[S.act]++;
+    if(++tc%5===0)save();
+  }
+},1000);
+
+/* ===== 聲音 ===== */
+let enVoices=[],vA=null,vB=null,rate=0.9,spToken=0;
+function loadVoices(){
+  if(!('speechSynthesis' in window))return;
+  const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+  const us=all.filter(v=>/en[-_]US/i.test(v.lang));
+  enVoices=us.length?us:all;
+  vA=enVoices[0]||null;
+  vB=enVoices.find(v=>v!==vA)||null;
+}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function say(text,who,done){
+  if(!('speechSynthesis' in window)){done&&done();return;}
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US';u.rate=rate;
+  const v=who==='B'?vB:vA;if(v)u.voice=v;
+  if(!vB||vA===vB){u.pitch=who==='B'?0.8:1.15;}
+  u.onend=()=>done&&done();u.onerror=()=>done&&done();
+  speechSynthesis.speak(u);
+}
+function stopSay(){spToken++;try{speechSynthesis.cancel();}catch(e){}}
+function sayNow(text,who){stopSay();setTimeout(()=>say(plain(text),who||'A'),80);}
+function saySeq(list){
+  stopSay();const t=spToken;let i=0;
+  setTimeout(function next(){
+    if(t!==spToken||i>=list.length)return;
+    const it=list[i++];
+    say(plain(it.t),it.w,()=>{if(t===spToken)setTimeout(next,250);});
+  },100);
+}
+function unlockAudio(){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}catch(e){}}
+function toggleRate(){rate=rate>0.8?0.7:0.9;const b=$('#ratebtn');if(b)b.textContent=rate<0.8?'🐢 慢速:開':'🐢 慢速:關';}
+
+/* ===== 精熟度 ===== */
+const wk=(q,i)=>q+'-'+i;
+function W(q,i){const k=wk(q,i);return S.d.words[k]||(S.d.words[k]={seen:0,lc:0,gc:0,wrong:0});}
+function Dl(q){return S.d.dl[q]||(S.d.dl[q]={seen:0,ok:0,gc:0,wrong:0});}
+function wordLevel(q,i){
+  const w=S.d.words[wk(q,i)];if(!w||!w.seen)return 0;
+  const isAns=V.find(x=>x.q===q).ans===i;
+  if(isAns){return (w.lc>0&&w.gc>0)?3:((w.lc>0||w.gc>0)?2:1);}
+  return w.lc>=2?3:(w.lc>=1?2:1);
+}
+function dlLevel(q){const d=S.d.dl[q];if(!d||!d.seen)return 0;return d.gc>0?3:(d.ok>0?2:1);}
+function mastery(){let s=0;V.forEach(x=>x.opts.forEach((o,i)=>s+=wordLevel(x.q,i)));D.forEach(x=>s+=dlLevel(x.q));return Math.round(s/150*100);}
+const TITLES=[[0,'小電珠 💡'],[20,'電阻 〰️'],[40,'電容 🔋'],[60,'變壓器 🔌'],[80,'電力大師 ⚡']];
+function title(){const m=mastery();let t=TITLES[0][1];TITLES.forEach(x=>{if(m>=x[0])t=x[1];});return t;}
+const vDone=()=>V.every(x=>S.d.rev.v[x.q]);
+const dDone=()=>D.every(x=>S.d.rev.d[x.q]);
+const vSetDone=a=>V.slice(a,a+5).every(x=>S.d.rev.v[x.q]);
+function dayTotals(){
+  let all=0;Object.values(S.d.days).forEach(x=>all+=x.rev+x.play);
+  const t=S.d.days[today()]||{rev:0,play:0};
+  let streak=0;const d=new Date();
+  const key=dd=>dd.getFullYear()+'-'+pad(dd.getMonth()+1)+'-'+pad(dd.getDate());
+  let first=true;
+  for(let i=0;i<400;i++){
+    const x=S.d.days[key(d)];
+    if(x&&x.rev+x.play>0)streak++;else if(!first)break;
+    first=false;d.setDate(d.getDate()-1);
+  }
+  return {today:t.rev+t.play,all,streak};
+}
+
+/* ===== 登記畫面 ===== */
+function inApp(){return /Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(navigator.userAgent);}
+function screenReg(){
+  S.act='idle';stopSay();
+  const last=JSON.parse(lsGet('e114last')||'{}');
+  const classes=JSON.parse(lsGet('e114classes')||'[]');
+  render(`
+  <div class="title"><span class="bolt">⚡</span> 統測充電站</div>
+  <div class="sub">114 年統測英文 第一大題(字彙)+ 第二大題(對話)</div>
+  ${inApp()?'<div class="warn">⚠️ 你正在用 Line / 社群軟體內建的瀏覽器,可能沒有聲音、也存不了進度。請改用 <b>Safari</b> 或 <b>Chrome</b> 開啟。</div>':''}
+  ${lsGet('e114probe')===null&&!(lsSet('e114probe','1'),lsGet('e114probe'))?'<div class="warn">⚠️ 這個瀏覽器無法儲存進度(可能是無痕模式)。</div>':''}
+  <div class="card">
+    <label>班級</label><input id="rc" list="cl" placeholder="例:電子二甲" value="${esc(last.cls||'')}">
+    <datalist id="cl">${classes.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
+    <label>座號</label><input id="rs" type="number" inputmode="numeric" min="1" max="99" placeholder="例:5" value="${esc(last.seat||'')}">
+    <label>姓名</label><input id="rn" placeholder="例:王小明" value="${esc(last.name||'')}">
+    <div class="warn" id="regerr" style="display:none"></div>
+    <button class="btn block" style="margin-top:16px" onclick="doReg()">⚡ 開始充電</button>
+    <div style="font-size:14px;color:#64748b;margin-top:10px">請戴上耳機。進度只存在這支手機裡,換手機或清除瀏覽器資料就會消失。</div>
+  </div>`);
+}
+function doReg(){
+  const cls=$('#rc').value.trim(),seat=$('#rs').value.trim(),name=$('#rn').value.trim();
+  const err=$('#regerr');
+  if(!cls||!seat||!name){err.style.display='block';err.textContent='請把班級、座號、姓名都填好喔!';return;}
+  S.p={cls,seat,name};unlockAudio();
+  lsSet('e114last',JSON.stringify(S.p));
+  const cl=JSON.parse(lsGet('e114classes')||'[]');if(!cl.includes(cls)){cl.push(cls);lsSet('e114classes',JSON.stringify(cl));}
+  let d=null;try{d=JSON.parse(lsGet(pkey()));}catch(e){}
+  S.d=Object.assign(newData(),d||{});S.d.rev=Object.assign({v:{},d:{}},S.d.rev);S.d.set=Object.assign({limit:30},S.d.set);
+  S.sess={score:0,rev:0,play:0,v:0,dl:0};S.unlock=true;
+  save();screenHome();
+}
+
+/* ===== 首頁 ===== */
+let logoTap=0;
+function screenHome(){
+  S.act='idle';stopSay();save();
+  const t=dayTotals();
+  render(`
+  <div class="hello"><div>嗨,<b>${esc(S.p.name)}</b>(${esc(S.p.cls)} ${esc(S.p.seat)}號)</div><button class="ghost" onclick="screenReg()">換人</button></div>
+  <div class="title"><span class="bolt">⚡</span> 統測充電站</div>
+  <div class="sub">稱號:<span class="badge">${title()}</span> 　精熟度 ${mastery()}%</div>
+  <div class="stat">
+    <div>今天練習<b>${Math.round(t.today/60)}</b>分鐘</div>
+    <div>累計練習<b>${Math.round(t.all/60)}</b>分鐘</div>
+    <div>連續天數<b>${t.streak}</b>天</div>
+  </div>
+  <div class="menu">
+    <button onclick="screenVMenu()"><span class="ic">📘</span><span>字彙區<small>第一大題・40 個字和片語(含誘答選項)</small></span></button>
+    <button onclick="screenDMenu()"><span class="ic">💬</span><span>對話區<small>第二大題・10 題對話</small></span></button>
+    <button onclick="startMiss()"><span class="ic">🔧</span><span>錯題再練(${missCount()} 題)<small>原題答錯的會收在這裡,答對就消掉</small></span></button>
+    <button onclick="screenReport()"><span class="ic">📊</span><span>我的成績單<small>練習完按這裡,截圖給老師</small></span></button>
+    <button onclick="screenSet()"><span class="ic">⚙️</span><span>設定<small>倒數秒數、語速</small></span></button>
+  </div>`);
+}
+function screenSet(){
+  const L=S.d.set.limit;
+  render(`<div class="title">⚙️ 設定</div>
+  <div class="card"><b>每題倒數時間</b>
+    <div class="row" style="margin-top:10px">
+      ${[[45,'悠閒 45 秒'],[30,'標準 30 秒'],[20,'挑戰 20 秒']].map(([v,t])=>`<button class="${L===v?'btn':''}" onclick="S.d.set.limit=${v};save();screenSet()">${t}</button>`).join('')}
+    </div>
+    <div style="margin-top:14px"><b>語速</b></div>
+    <button id="ratebtn" style="margin-top:8px" onclick="toggleRate()">${rate<0.8?'🐢 慢速:開':'🐢 慢速:關'}</button>
+    <div style="margin-top:14px"><b>聲音測試</b></div>
+    <button style="margin-top:8px" onclick="sayNow('Hello! Let us charge up your English.')">🔊 點我試聽</button>
+    <div class="gate" style="color:#64748b">沒聽到聲音?先確認手機沒有靜音、音量有開。</div>
+    <button style="margin-top:14px;background:#fee2e2" onclick="if(confirm('確定要清除自己的練習紀錄嗎?')){S.d=newData();save();screenHome();}">🗑 清除我的紀錄</button>
+  </div>
+  <button class="btn block" onclick="screenHome()">回首頁</button>`);
+}
+
+/* ===== 字彙區選單 ===== */
+function lockBtn(ok,cls,fn,ic,t,s){
+  return `<button class="${ok?'':'lock'}" onclick="${ok?fn:'lockMsg()'}"><span class="ic">${ok?ic:'🔒'}</span><span>${t}<small>${s}</small></span></button>`;
+}
+function lockMsg(){toast('先把複習卡看完,就會解鎖!');}
+function screenVMenu(){
+  S.act='idle';stopSay();
+  const u=S.unlock,all=vDone()||u,a=vSetDone(0)||u,b=vSetDone(5)||u;
+  const n=V.filter(x=>S.d.rev.v[x.q]).length;
+  render(`<div class="hello"><button class="ghost" onclick="screenHome()">‹ 首頁</button><span>字彙區</span></div>
+  <div class="title">📘 40 個字和片語</div><div class="sub">複習卡進度 ${n}/10 張</div>
+  <div class="menu">
+   <button onclick="startReview('v',${Math.min(n,9)})"><span class="ic">🃏</span><span>① 複習卡<small>先把 10 題的字、語塊、誘答選項看懂(每 5 題有小測)</small></span></button>
+   ${lockBtn(a||b,'','screenChunkPick()','🎧','② 聽語塊選語塊','聽整個語塊,選出你聽到的那一個')}
+   ${lockBtn(a||b,'','startWordQuiz()','👂','③ 聽音選中文','聽單字、選中文(40 字都會出現)')}
+   ${lockBtn(all,'','startVGame()','🔋','④ 原題闖關','原卷第 1–10 題,倒數計時、拿分數')}
+  </div>`);
+}
+function screenChunkPick(){
+  const u=S.unlock,a=vSetDone(0)||u,b=vSetDone(5)||u,all=vDone()||u;
+  render(`<div class="hello"><button class="ghost" onclick="screenVMenu()">‹ 返回</button><span>聽語塊選語塊</span></div>
+  <div class="title">🎧 選範圍</div><div class="menu">
+  ${lockBtn(a,'','startChunkQuiz(0,5)','1️⃣','第 1–5 題','複習完第一組就能玩')}
+  ${lockBtn(b,'','startChunkQuiz(5,10)','2️⃣','第 6–10 題','複習完第二組就能玩')}
+  ${lockBtn(all,'','startChunkQuiz(0,10)','🔟','全部 10 題','兩組都複習完才能玩')}
+  </div>`);
+}
+
+/* ===== 字彙複習卡 ===== */
+let R={};
+function fillSent(s,ans){return s.replace(/___/g,ans?`<b class="fill">${esc(ans)}</b>`:'<span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;</span>');}
+function startReview(kind,i){R={kind,i:i||0,heard:false,flip:{},bub:{}};S.act='rev';kind==='v'?renderRV():renderRD();}
+function gateV(){
+  const q=V[R.i];const need=[];
+  if(!R.heard)need.push('🔊 聽一次語塊');
+  const left=q.opts.map((o,i)=>i).filter(i=>i!==q.ans&&!R.flip[i]).length;
+  if(left)need.push(`點開 ${left} 個誘答字`);
+  const el=$('#gate'),nx=$('#nextbtn');
+  if(el)el.textContent=need.length?'還差:'+need.join('、'):'✅ 都完成了,可以下一張!';
+  if(nx)nx.disabled=need.length>0;
+}
+function renderRV(){
+  const q=V[R.i],A=q.opts[q.ans];
+  render(`<div class="qhead"><button class="ghost" onclick="screenVMenu()">‹ 選單</button><span>複習卡 ${R.i+1}/10(第 ${q.q} 題)</span><span></span></div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <div>
+        ${q.syn?`<div class="pos">原句底線字 <b>${esc(q.syn)}</b> 的同義字 ↓</div>`:''}
+        <div class="big">${esc(A.w)}</div>
+        <div class="pos">${A.pos}　${A.zh}</div>
+      </div>
+      <button class="spk" onclick="sayNow('${A.w}')">🔊</button>
+    </div>
+    <div class="qbox" style="margin-top:12px;font-size:18px;padding:12px">${fillSent(q.en,A.w)}<div style="font-size:15px;color:#475569">${q.zh}</div></div>
+    <div class="chunk"><span>${esc(q.chunkAns)}<br><small style="font-weight:500">${q.chunkZh}</small></span><button class="spk" onclick="R.heard=true;sayNow('${q.chunkAns.replace(/'/g,"\\'")}');gateV()">🔊</button></div>
+    <div class="chips">線索:${q.clue.split(' / ').map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+    <div class="hook">💡 <b>記憶小撇步</b><br>${q.hook}</div>
+    <b>其他 3 個選項為什麼不行?(點開看)</b>
+    ${q.opts.map((o,i)=>i===q.ans?'':`<button class="flip" id="fl${i}" onclick="flipOpt(${i})"><span class="w">${o.w}</span> <span class="pos">?</span></button>`).join('')}
+  </div>
+  <div class="gate" id="gate"></div>
+  <div class="row"><button ${R.i===0?'disabled':''} onclick="R.i--;R.heard=false;R.flip={};renderRV()">‹ 上一張</button><button class="btn" id="nextbtn" onclick="nextV()">下一張 ›</button></div>`);
+  gateV();
+}
+function flipOpt(i){
+  const q=V[R.i],o=q.opts[i];R.flip[i]=true;
+  const el=$('#fl'+i);el.classList.add('open');
+  el.innerHTML=`<span class="w">${o.w}</span> <span class="pos">${o.pos} ${o.zh}</span><br><span style="font-size:16px">${o.why}</span>`;
+  sayNow(o.w);gateV();
+}
+function nextV(){
+  const q=V[R.i];
+  q.opts.forEach((o,i)=>{W(q.q,i).seen=1;});S.d.rev.v[q.q]=true;save();
+  if(R.i===4)return screenSetDone(0);
+  if(R.i===9)return screenSetDone(5);
+  R.i++;R.heard=false;R.flip={};renderRV();
+}
+function screenSetDone(a){
+  S.act='idle';const last=a===5;
+  render(`<div class="title">🎉 ${last?'複習卡全部看完!':'第一組複習完成!'}</div>
+  <div class="sub">${last?'④ 原題闖關隨時可以玩囉!':'要不要馬上小測?趁熱記得最清楚'}</div>
+  <div class="card sum">
+    <div style="font-size:60px">🔋</div>
+    <div style="margin-bottom:12px">${last?'現在可以去闖關了,先小測第 6–10 題也很棒。':'先聽語塊小測,答對會點亮精熟度。'}</div>
+    <button class="btn block" onclick="startChunkQuiz(${a},${a+5},true)">🎧 馬上小測(5 題)</button>
+    ${last?'<button class="btn cyan block" style="margin-top:10px" onclick="startVGame()">🔋 直接闖關</button>':'<button class="block" style="margin-top:10px" onclick="startReview(\'v\','+(a+5)+')">繼續複習下一組 ›</button>'}
+    <button class="block" style="margin-top:10px" onclick="screenVMenu()">回字彙區</button>
+  </div>`);
+}
+
+/* ===== 測驗引擎(共用) ===== */
+let Q=null;
+const OKS=['電力十足!','接通了!','滿格訊號!','手感來了!','電流超順!','穩穩的!'];
+const COMBO={3:'🔌 充電中!3 連擊','5':'⚡ 電流增強!5 連擊','8':'🔋 快滿電了!8 連擊','10':'🌟 滿電爆發!10 連擊'};
+const NOS=['訊號不穩,再接再厲!','差一點點,看看為什麼 👇','電壓不足,下一題補回來!'];
+function startQuiz(cfg){
+  Q={cfg,i:0,score:0,streak:0,maxStreak:0,ok:0,hint:false,locked:false,limit:cfg.limit||S.d.set.limit,timer:null};
+  S.act='play';showQ();
+}
+function showQ(){
+  const it=Q.cfg.items[Q.i];Q.hint=false;Q.locked=false;
+  render(`<div class="qhead"><button class="ghost" onclick="quitQuiz()">✕ 離開</button><span>${Q.cfg.name} ${Q.i+1}/${Q.cfg.items.length}</span><span class="score">⚡ ${Q.score}</span></div>
+  <div class="streak" id="stk">${Q.streak>=2?'🔌 充電中 '+Q.streak+' 連擊':''}</div>
+  <div class="battery"><i id="bar"></i></div>
+  <div class="qbox">${it.prompt}</div>
+  <div class="tools">
+    <button onclick="replay()">🔊 再聽一次</button>
+    ${it.hintLabel?`<button id="hintbtn" onclick="useHint()">💡 ${it.hintLabel}(-30 分)</button>`:''}
+    <button id="ratebtn" onclick="toggleRate()">${rate<0.8?'🐢 慢速:開':'🐢 慢速:關'}</button>
+  </div>
+  <div id="hintbox"></div>
+  <div class="opts" id="opts">${it.opts.map((o,i)=>`<button class="opt" id="o${i}" onclick="answer(${i})"><span class="L">${'ABCD'[i]}</span><span>${o}</span></button>`).join('')}</div>
+  <div id="fb"></div>`);
+  if(it.autoplay)setTimeout(replay,300);
+  const lim=Q.limit+(it.extra||0);
+  Q.t0=performance.now();Q.lim=lim;
+  Q.timer=setInterval(tick,100);timers.push(Q.timer);
+}
+function tick(){
+  const left=Q.lim-(performance.now()-Q.t0)/1000;
+  const r=Math.max(0,left/Q.lim);const b=$('#bar');
+  if(b){b.style.width=(r*100)+'%';b.className=r<0.2?'low':(r<0.5?'mid':'');}
+  if(left<=0)answer(-1);
+}
+function replay(){if(S.act!=='play'||!Q||!Q.cfg.items[Q.i])return;const it=Q.cfg.items[Q.i];it.speak&&it.speak();}
+function useHint(){
+  if(Q.hint||Q.locked)return;Q.hint=true;
+  const it=Q.cfg.items[Q.i];
+  $('#hintbox').innerHTML='<div class="hintbox">'+it.hintHtml+'</div>';
+  const b=$('#hintbtn');if(b)b.disabled=true;
+  const bl=document.querySelectorAll('.bub.blur');bl.forEach(x=>x.classList.remove('blur'));
+}
+function answer(k){
+  if(Q.locked)return;Q.locked=true;clearInterval(Q.timer);
+  const it=Q.cfg.items[Q.i];const correct=k===it.ans;
+  const left=Math.max(0,Q.lim-(performance.now()-Q.t0)/1000);
+  let gain=0,parts=[];
+  if(correct){
+    Q.streak++;Q.maxStreak=Math.max(Q.maxStreak,Q.streak);Q.ok++;
+    const base=Q.cfg.base||100;
+    gain=Q.hint?Math.max(40,base-30):base;
+    const sp=Math.round(Math.max(0,(left/Q.lim-0.5)/0.5)*(base*0.3));
+    const st=Math.min(Q.streak-1,5)*10;
+    gain+=sp+st;parts=[`答對 +${Q.hint?Math.max(40,base-30):base}`];
+    if(sp)parts.push(`速度 +${sp}`);if(st)parts.push(`連擊 +${st}`);
+    if(Q.hint)parts.push('(有看提示,少 30)');
+    Q.score+=gain;
+  }else{Q.streak=0;}
+  it.onResult&&it.onResult(correct,Q.hint);
+  const bo=$('#o'+it.ans);if(bo)bo.classList.add('ok');
+  if(k>=0&&!correct)$('#o'+k).classList.add('no');
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  const hb=$('#hintbtn');if(hb)hb.disabled=true;
+  document.querySelectorAll('.bub.blur').forEach(x=>x.classList.remove('blur'));
+  let head,cls;
+  if(correct){head=COMBO[Q.streak]||pick(OKS);cls='good';}
+  else if(k<0){head='時間到,電池沒電了,記住答案!';cls='bad';}
+  else{head=pick(NOS);cls='bad';}
+  $('#fb').innerHTML=`<div class="fb"><div class="head ${cls}">${head}</div>
+    ${correct?`<div style="color:#475569;font-size:15px">${parts.join(' ・ ')} = +${gain}</div>`:''}
+    ${it.explain(correct)}</div>
+    <button class="btn block" onclick="nextQ()">${Q.i+1>=Q.cfg.items.length?'看成績 ›':'下一題 ›'}</button>`;
+  const stk=$('#stk');if(stk)stk.textContent=Q.streak>=2?'🔌 充電中 '+Q.streak+' 連擊':'';
+  document.querySelector('.score').textContent='⚡ '+Q.score;
+  it.after&&setTimeout(it.after,350);
+  $('#fb').scrollIntoView({behavior:'smooth',block:'nearest'});
+  save();
+}
+function nextQ(){stopSay();Q.i++;if(Q.i>=Q.cfg.items.length)return endQuiz();showQ();}
+function quitQuiz(){if(confirm('要離開嗎?這一回的分數不會計入。')){stopSay();clearTimers();S.act='idle';Q.cfg.back();}}
+function endQuiz(){
+  S.act='idle';stopSay();
+  const n=Q.cfg.items.length,acc=Q.ok/n;
+  S.d.total.score+=Q.score;S.d.total.rounds++;S.sess.score+=Q.score;
+  if(Q.cfg.name==='錯題再練')S.sess.miss=(S.sess.miss||0)+Q.score;else S.sess[Q.cfg.area]+=Q.score;save();
+  const msg=acc>=0.9?'全部接通!你是電力大師 ⚡':acc>=0.7?'電力很穩,再練一輪就滿電了 🔋':acc>=0.4?'充電中,持續接上電源就會更強 🔌':'電量剛開始累積,每練一次都會更強 💪';
+  render(`<div class="title">🏁 這一回結束!</div>
+  <div class="card sum">
+    <div>${Q.cfg.name}</div>
+    <div class="num">${Q.score}</div><div>分</div>
+    <div style="margin:10px 0;font-size:20px">答對 <b>${Q.ok}/${n}</b>　最高連擊 <b>${Q.maxStreak}</b></div>
+    <div style="font-weight:800;margin-bottom:14px">${msg}</div>
+    <button class="btn block" onclick="Q.cfg.again()">🔁 再玩一次</button>
+    <button class="btn cyan block" style="margin-top:10px" onclick="screenReport()">📊 看成績單</button>
+    <button class="block" style="margin-top:10px" onclick="Q.cfg.back()">${Q.cfg.backLabel||'回選單'}</button>
+  </div>`);
+}
+
+/* ===== 字彙測驗:② 聽語塊、③ 聽音選中文、④ 原題闖關 ===== */
+function wrapOpts(texts,ansIdx){
+  const idx=shuffle(texts.map((t,i)=>i));
+  return {opts:idx.map(i=>texts[i]),ans:idx.indexOf(ansIdx),map:idx};
+}
+function startChunkQuiz(a,b,fr){
+  const items=shuffle(V.slice(a,b)).map(q=>{
+    const w=wrapOpts(q.opts.map(o=>q.chunkQ.replace('___',o.w)),q.ans);
+    return {
+      prompt:'<div class="inst">🎧 聽聽看,你聽到的是哪一個語塊?</div><div style="text-align:center"><button class="spk huge" onclick="replay()">🔊</button></div>',
+      opts:w.opts,ans:w.ans,autoplay:true,extra:6,
+      speak:()=>sayNow(q.chunkAns),
+      hintLabel:'看中文',hintHtml:`<b>${q.chunkZh}</b>`,
+      onResult:(ok)=>{const wd=W(q.q,q.ans);ok?wd.lc++:wd.wrong++;},
+      explain:ok=>`<div>✅ 正確語塊:<b>${q.chunkAns}</b>(${q.chunkZh})</div>${q.syn?`<div style="color:#475569">原句用 <b>${q.syn}</b>,意思和 <b>${q.opts[q.ans].w}</b> 一樣。</div>`:''}`,
+      after:()=>sayNow(q.chunkAns)
+    };
+  });
+  const goOn=fr&&a===0;
+  startQuiz({name:'聽語塊',items,area:'v',base:100,
+    back:goOn?()=>startReview('v',5):screenVMenu,backLabel:goOn?'繼續複習下一組 ›':'回選單',again:()=>startChunkQuiz(a,b,fr)});
+}
+function startWordQuiz(){
+  const pool=[];
+  V.forEach(q=>{if(S.unlock||S.d.rev.v[q.q])q.opts.forEach((o,i)=>pool.push({q,i,lv:wordLevel(q.q,i)+Math.random()}));});
+  pool.sort((x,y)=>x.lv-y.lv);
+  const items=shuffle(pool.slice(0,10)).map(({q,i})=>{
+    const w=wrapOpts(q.opts.map(o=>o.zh),i);const o=q.opts[i];
+    return {
+      prompt:'<div class="inst">👂 聽聽看,這個字是什麼意思?</div><div style="text-align:center"><button class="spk huge" onclick="replay()">🔊</button></div>',
+      opts:w.opts,ans:w.ans,autoplay:true,
+      speak:()=>sayNow(o.w),
+      hintLabel:'看單字',hintHtml:`<b style="font-size:26px">${o.w}</b>`,
+      onResult:(ok)=>{const wd=W(q.q,i);ok?wd.lc++:wd.wrong++;},
+      explain:ok=>`<div>✅ <b>${o.w}</b> ${o.pos} ${o.zh}</div>`,
+      after:()=>sayNow(o.w)
+    };
+  });
+  startQuiz({name:'聽音選中文',items,area:'v',base:60,back:screenVMenu,again:startWordQuiz});
+}
+function vItems(list){
+  const items=shuffle(list||V).map(q=>{
+    const A=q.opts[q.ans],w=wrapOpts(q.opts.map(o=>o.w),q.ans);
+    return {
+      prompt:`<div class="inst">${q.syn?'選出與底線字意思最接近的答案':'選出最適合的答案,完成句子'}</div>${fillSent(q.en)}`,
+      opts:w.opts,ans:w.ans,
+      speak:()=>sayNow(q.en.replace(/<[^>]+>/g,'')),
+      hintLabel:'看中文',hintHtml:q.zh,
+      onResult:(ok,hint)=>{miss('v'+q.q,ok);const wd=W(q.q,q.ans);if(ok){if(!hint)wd.gc++;else wd.lc=wd.lc;}else wd.wrong++;wd.seen=1;},
+      explain:ok=>`<div>✅ 答案:<b>${A.w}</b> ${A.zh}</div><div style="margin:6px 0">${fillSent(q.en,q.syn?null:A.w)}</div>
+        <ul>${q.opts.map((o,i)=>`<li><b>${o.w}</b> ${o.zh}:${o.why}</li>`).join('')}</ul>`,
+      after:()=>sayNow(q.syn?q.en.replace(/<[^>]+>/g,''):q.en.replace('___',A.w))
+    };
+  });
+  return items;
+}
+function startVGame(){startQuiz({name:'原題闖關',items:vItems(),area:'v',base:100,back:screenVMenu,again:startVGame});}
+
+/* ===== 對話區 ===== */
+function screenDMenu(){
+  S.act='idle';stopSay();
+  const n=D.filter(x=>S.d.rev.d[x.q]).length,ok=dDone()||S.unlock;
+  render(`<div class="hello"><button class="ghost" onclick="screenHome()">‹ 首頁</button><span>對話區</span></div>
+  <div class="title">💬 10 題對話</div><div class="sub">複習卡進度 ${n}/10 張</div>
+  <div class="menu">
+   <button onclick="startReview('d',${Math.min(n,9)})"><span class="ic">🃏</span><span>① 對話複習<small>聽對話、找「線索句」、看懂誘答選項</small></span></button>
+   ${lockBtn(ok,'','startDGame(false)','🔋','② 原題闖關','原卷第 11–20 題,倒數計時、拿分數')}
+   ${lockBtn(ok,'','startDGame(true)','🎧','③ 聽對話闖關','文字先模糊,用耳朵聽出答案')}
+  </div>`);
+}
+function bubbles(q,mode,blur){
+  // mode: 'blank' 空格、'ans' 填入答案
+  const first=q.lines[0].s;const A=q.opts[q.ans];
+  return q.lines.map((l,i)=>{
+    const side=l.s===first?'L':'R';
+    const hasB=l.en.includes('___');
+    const en=hasB?(mode==='ans'?l.en.replace(/___/,`<b class="fill">${esc(A.en)}</b>`):l.en.replace(/___/,'<span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>')):esc(l.en);
+    const zh=hasB?l.zh.replace(/___/,A.zh):l.zh;
+    const isClue=mode==='ans'&&i===q.clue;
+    const empty=hasB&&mode!=='ans'&&l.en==='___';
+    return `<div class="bub ${side} ${isClue?'clue':''} ${empty?'empty':''} ${blur&&!empty?'blur':''}" data-i="${i}" onclick="tapBub(${i})"><span class="who">${esc(l.s)}${isClue?' 👈 線索句':''}</span><span class="t">${en}</span><div class="zh">${zh}</div></div>`;
+  }).join('');
+}
+function dSeq(q,mode){
+  const first=q.lines[0].s;const A=q.opts[q.ans];
+  return q.lines.map(l=>({t:l.en.includes('___')?l.en.replace(/___/,mode==='ans'?A.en:' blank '):l.en,w:l.s===first?'A':'B'}));
+}
+function tapBub(i){
+  const el=document.querySelector('.bub[data-i="'+i+'"]');if(!el)return;
+  if(el.classList.contains('blur'))return;
+  el.classList.toggle('show');
+  let q=null;
+  if(S.act==='rev'&&R.kind==='d')q=D[R.i];
+  else if(S.act==='play'&&Q&&Q.dq&&Q.locked)q=Q.dq;
+  if(!q)return;
+  const first=q.lines[0].s,l=q.lines[i],A=q.opts[q.ans];
+  sayNow(l.en.replace(/___/,A.en),l.s===first?'A':'B');
+}
+function gateD(){
+  const q=D[R.i];const need=[];
+  if(!R.heard)need.push('▶ 聽完整段對話');
+  const left=q.opts.map((o,i)=>i).filter(i=>i!==q.ans&&!R.flip[i]).length;
+  if(left)need.push(`點開 ${left} 個誘答選項`);
+  const el=$('#gate'),nx=$('#nextbtn');
+  if(el)el.textContent=need.length?'還差:'+need.join('、'):'✅ 都完成了,可以下一張!';
+  if(nx)nx.disabled=need.length>0;
+}
+function renderRD(){
+  const q=D[R.i],A=q.opts[q.ans];
+  render(`<div class="qhead"><button class="ghost" onclick="screenDMenu()">‹ 選單</button><span>對話複習 ${R.i+1}/10(第 ${q.q} 題)</span><span></span></div>
+  <div class="card">
+    <button class="btn cyan block" onclick="R.heard=true;saySeq(dSeq(D[${R.i}],'ans'));gateD()">▶ 聽完整段對話</button>
+    <div style="font-size:14px;color:#64748b;margin:6px 0">點對話泡泡可以看中文。黃框是<b>線索句</b>:答案要看它!</div>
+    ${bubbles(q,'ans',false)}
+    <div class="hook">💡 <b>怎麼想?</b><br>${q.explain}</div>
+    <b>其他 3 個選項為什麼不行?(點開看)</b>
+    ${q.opts.map((o,i)=>i===q.ans?'':`<button class="flip" id="fl${i}" onclick="flipDOpt(${i})"><span class="w" style="font-size:19px">${esc(o.en)}</span></button>`).join('')}
+  </div>
+  <div class="gate" id="gate"></div>
+  <div class="row"><button ${R.i===0?'disabled':''} onclick="R.i--;R.heard=false;R.flip={};renderRD()">‹ 上一張</button><button class="btn" id="nextbtn" onclick="nextD()">下一張 ›</button></div>`);
+  gateD();
+}
+function flipDOpt(i){
+  const q=D[R.i],o=q.opts[i];R.flip[i]=true;
+  const el=$('#fl'+i);el.classList.add('open');
+  el.innerHTML=`<span class="w" style="font-size:19px">${esc(o.en)}</span><br><span class="pos">${o.zh}</span><br><span style="font-size:16px">${o.why}</span>`;
+  sayNow(o.en);gateD();
+}
+function nextD(){
+  const q=D[R.i];Dl(q.q).seen=1;S.d.rev.d[q.q]=true;save();
+  if(R.i===9)return screenDDone();
+  R.i++;R.heard=false;R.flip={};renderRD();
+}
+function screenDDone(){
+  S.act='idle';
+  render(`<div class="title">🎉 對話複習全部看完!</div>
+  <div class="card sum"><div style="font-size:60px">💬</div>
+    <div style="margin-bottom:12px">原題闖關隨時可以玩囉!</div>
+    <button class="btn block" onclick="startDGame(false)">🔋 原題闖關</button>
+    <button class="btn cyan block" style="margin-top:10px" onclick="startDGame(true)">🎧 聽對話闖關</button>
+    <button class="block" style="margin-top:10px" onclick="screenDMenu()">回對話區</button></div>`);
+}
+function dItems(listen,list){
+  return shuffle(list||D).map(q=>{
+    const A=q.opts[q.ans],w=wrapOpts(q.opts.map(o=>esc(o.en)),q.ans);
+    const hintZh=q.lines.map(l=>`<div><b>${esc(l.s)}:</b>${l.zh}</div>`).join('')+'<hr>'+w.map.map((j,i)=>`<div>${'ABCD'[i]}. ${q.opts[j].zh}</div>`).join('');
+    return {
+      dq:q,
+      prompt:`<div class="inst">${listen?'🎧 先用耳朵聽,文字是模糊的(看提示才會清楚)':'選出最適合的答案,讓對話有意義'}</div>${bubbles(q,'blank',listen)}`,
+      opts:w.opts,ans:w.ans,autoplay:listen,extra:listen?15:5,
+      speak:()=>saySeq(dSeq(q,'blank')),
+      hintLabel:listen?'看文字和中文':'看中文',hintHtml:hintZh,
+      onResult:(ok,hint)=>{miss('d'+q.q,ok);const d=Dl(q.q);d.seen=1;if(ok){d.ok++;if(!hint)d.gc++;}else d.wrong++;},
+      explain:ok=>`<div>✅ 答案:<b>${esc(A.en)}</b>(${A.zh})</div><div style="margin:6px 0">👈 看<b>黃框線索句</b>就知道了。${q.explain}</div>
+        <ul>${q.opts.map((o,i)=>`<li><b>${esc(o.en)}</b>:${o.why}</li>`).join('')}</ul>`,
+      after:()=>{
+        const el=document.querySelector('.qbox');
+        if(el)el.innerHTML='<div class="inst">完整對話(點泡泡看中文)</div>'+bubbles(q,'ans',false);
+        saySeq(dSeq(q,'ans'));
+      }
+    };
+  });
+}
+function startDGame(listen){startQuiz({name:listen?'聽對話':'對話闖關',items:dItems(listen),area:'dl',base:100,back:screenDMenu,again:()=>startDGame(listen)});}
+
+/* ===== 錯題再練:原題答錯就收進來,答對就移除 ===== */
+function miss(k,ok){S.d.miss=S.d.miss||{};if(ok)delete S.d.miss[k];else S.d.miss[k]=1;}
+const missCount=()=>Object.keys(S.d.miss||{}).length;
+function startMiss(){
+  const m=S.d.miss||{},vs=V.filter(q=>m['v'+q.q]),ds=D.filter(q=>m['d'+q.q]);
+  if(!vs.length&&!ds.length){toast('目前沒有錯題,太棒了!');return screenHome();}
+  const items=shuffle([...(vs.length?vItems(vs):[]),...(ds.length?dItems(false,ds):[])]);
+  startQuiz({name:'錯題再練',items,area:'v',base:100,back:screenHome,backLabel:'回首頁',again:startMiss});
+}
+// 讓 tapBub 在測驗中知道目前題目
+const _showQ=showQ;
+showQ=function(){_showQ();const it=Q.cfg.items[Q.i];Q.dq=it.dq||null;};
+
+/* ===== 成績單 ===== */
+function screenReport(){
+  S.act='idle';stopSay();save();
+  const t=dayTotals(),s=S.sess;
+  const chipV=(q,i)=>{const lv=wordLevel(q.q,i);return `<span class="chip lv${lv}">${q.opts[i].w}${i===q.ans?'★':''}</span>`;};
+  const grid=V.map(q=>`<span>Q${q.q}</span>`+q.opts.map((o,i)=>chipV(q,i)).join('')).join('');
+  const dgrid=D.map(q=>`<span class="chip lv${dlLevel(q.q)}">Q${q.q}</span>`).join('');
+  const wr=[];
+  V.forEach(q=>q.opts.forEach((o,i)=>{const w=S.d.words[wk(q.q,i)];if(w&&w.wrong>0)wr.push([o.w,w.wrong]);}));
+  D.forEach(q=>{const d=S.d.dl[q.q];if(d&&d.wrong>0)wr.push(['對話第 '+q.q+' 題',d.wrong]);});
+  wr.sort((a,b)=>b[1]-a[1]);
+  render(`<div class="hello"><button class="ghost" onclick="screenHome()">‹ 首頁</button><span>請用手機截圖 📸</span></div>
+  <div class="rep" style="margin-top:10px">
+    <h2>⚡ 統測充電站 成績單</h2>
+    <table>
+      <tr><td>班級 / 座號</td><td>${esc(S.p.cls)}　${esc(S.p.seat)} 號</td></tr>
+      <tr><td>姓名</td><td>${esc(S.p.name)}</td></tr>
+      <tr><td>截圖時間</td><td>${nowStr()}</td></tr>
+      <tr><td>稱號</td><td>${title()}</td></tr>
+      <tr><td>精熟度</td><td>${mastery()}%</td></tr>
+    </table>
+    <h3 style="margin:12px 0 4px">🎯 分數</h3>
+    <table>
+      <tr><td>本次累計分數</td><td>${s.score} 分</td></tr>
+      <tr><td>　字彙區</td><td>${s.v} 分</td></tr>
+      <tr><td>　對話區</td><td>${s.dl} 分</td></tr>
+      <tr><td>　錯題再練</td><td>${s.miss||0} 分</td></tr>
+      <tr><td>還沒改正的錯題</td><td>${missCount()} 題</td></tr>
+      <tr><td>歷史累計(${S.d.total.rounds} 回)</td><td>${S.d.total.score} 分</td></tr>
+    </table>
+    <h3 style="margin:12px 0 4px">⏱ 練習時間</h3>
+    <table>
+      <tr><td>本次・複習</td><td>${fmtT(s.rev)}</td></tr>
+      <tr><td>本次・闖關</td><td>${fmtT(s.play)}</td></tr>
+      <tr><td>本次合計</td><td>${fmtT(s.rev+s.play)}</td></tr>
+      <tr><td>今天累計</td><td>${fmtT(t.today)}</td></tr>
+      <tr><td>全部累計</td><td>${fmtT(t.all)}</td></tr>
+      <tr><td>連續練習</td><td>${t.streak} 天</td></tr>
+    </table>
+    <h3 style="margin:12px 0 4px">📘 字彙 40 字(★ 為答案字)</h3>
+    <div class="leg"><span class="lv0">未學</span><span class="lv1">看過</span><span class="lv2">會聽</span><span class="lv3">精通</span></div>
+    <div class="grid">${grid}</div>
+    <h3 style="margin:12px 0 4px">💬 對話 10 題</h3>
+    <div class="grid d">${dgrid}</div>
+    ${wr.length?`<h3 style="margin:12px 0 4px">🔧 最需要加強</h3><div>${wr.slice(0,3).map(x=>`${esc(x[0])}(錯 ${x[1]} 次)`).join('、')}</div>`:''}
+  </div>
+  <button class="btn block" style="margin-top:12px" onclick="screenHome()">回首頁</button>`);
+}
+
+/* ===== 啟動 ===== */
+screenReg();
+</script>
+</body></html>
