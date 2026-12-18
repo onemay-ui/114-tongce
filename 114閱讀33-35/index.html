@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>颱風表格 33–35</title><style>*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b2447;font-family:-apple-system,"Segoe UI",Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#111}
+#app{height:100%;height:100dvh;max-width:480px;margin:auto;display:flex;flex-direction:column;padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
+header{display:flex;align-items:center;gap:6px;color:#fff;font-weight:800}header i{flex:1;height:8px;border-radius:4px;background:#ffffff40}header i.ok{background:#4ade80}header i.now{outline:2px solid #ffd23f}
+#stage{flex:1;min-height:0;background:#fff;border-radius:16px;border:4px solid #111;padding:8px;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
+#art{flex:1 1 0;min-height:90px}#art svg{width:100%;height:100%}
+.bub{border:3px solid #111;border-radius:16px;padding:5px 11px;font-size:18px;line-height:1.45}.bub b{font-size:12px;display:block;color:#555}.zh{font-size:15px;color:#444}
+.blank{display:inline-block;min-width:96px;border:3px dashed #0ea5e9;border-radius:8px;background:#e0f2fe;text-align:center;font-weight:800;padding:0 6px}.blank.done{background:#bbf7d0;border:0}
+button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:12px;min-height:46px;background:#e2e8f0;color:#111;padding:6px 12px}button:disabled{opacity:.35}
+.row{display:flex;gap:8px}.row button{flex:1}#cards{display:flex;flex-direction:column;gap:7px}#cards button{background:#ffd23f;font-size:19px}#cards button.no{background:#fecaca;text-decoration:line-through}
+#cards button.next{background:#4ade80}#msg{color:#fff;text-align:center;font-weight:700;font-size:15px;min-height:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid button{background:#fff;border:3px solid #111;padding:4px}.grid svg{width:100%;height:auto}
+input{font:inherit;width:100%;border:3px solid #111;border-radius:10px;padding:10px;font-size:18px}label{font-weight:800;display:block;margin:8px 0 3px}
+.scroll{flex:1;min-height:0;overflow-y:auto;background:#fff;border-radius:16px;border:4px solid #111;padding:10px;font-size:18px;line-height:1.65}
+.s{padding:3px 0;border-bottom:1px solid #ddd}.s b{background:#bbf7d0;border-radius:4px;padding:0 3px}.s .gap{background:#e0f2fe;border:2px dashed #0ea5e9;border-radius:6px;padding:0 8px;font-weight:800}.s .gap.cur{background:#fde68a;border-color:#111}
+.sp{min-height:30px;padding:0 8px;font-size:14px;margin-left:4px}.card{display:flex;gap:8px;align-items:center;margin:6px 0}.card button:first-child{flex:1;text-align:left;background:#fff;border:2px solid #111}
+#cards button.sel{background:#4ade80}.qz{display:grid;grid-template-columns:1fr 1fr;gap:8px}table{width:100%;border-collapse:collapse;font-size:16px}td{border:1px solid #999;padding:5px}
+.big{font-size:30px;font-weight:800;text-align:center;margin:14px 0}header .t{flex:1}header .sp{margin:0;min-height:32px}.tm{white-space:nowrap}
+mark{background:#fde047;border-radius:4px;padding:0 1px}.frame{outline:3px dashed #ea580c;border-radius:6px}.sen{display:block;padding:3px 4px;margin:3px 0}
+.q{background:#ffd23f;border-radius:12px;padding:7px 12px;font-weight:800;font-size:18px;line-height:1.4}.q small,.sen small{display:block;font-size:15px;font-weight:600;color:#333}
+#cards button{background:#fff;font-size:17px;min-height:44px}#cards button.next{background:#4ade80}#cards button.right{background:#4ade80}#cards button.no{background:#fecaca}#cards button small{display:block;font-weight:600}
+button.hint{background:#fdba74}
+.mm .core{align-self:center;background:#f0abfc;border-radius:30px;padding:6px 20px;font-weight:800;text-align:center;line-height:1.25}
+.mm .tree{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.mm .br{background:#ffd23f;text-align:left;min-height:40px;flex:none}.mm .kids{margin-left:14px;border-left:4px solid #ffd23f;padding-left:8px;display:flex;flex-direction:column;gap:6px}
+.mm .node{background:#fff;text-align:left;font-weight:600;line-height:1.3;border:3px solid transparent;flex:none}.mm .node small,.mm .chips small{display:block;font-size:13px;color:#444}
+.mm .node.cur{border-color:#ea580c}.mm .node.ok{background:#bbf7d0}.mm .gap{display:inline-block;min-width:80px;border-bottom:3px solid #111;text-align:center;font-weight:800}
+.mm .src{background:#fff;border-radius:12px;padding:6px 10px;font-size:15px;line-height:1.4;flex:none}.mm .src small{display:block}
+.mm .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.mm .chips button{background:#fff;line-height:1.2;flex:1 1 40%;padding:4px 8px}.mm .chips button.no{background:#fecaca}
+.wide #app.mm{display:flex;flex-direction:column;max-width:1600px}.wide .mm .tree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-content:start}
+.wide .mm .col{display:flex;flex-direction:column;gap:10px}.wide .mm .node,.wide .mm .br{font-size:clamp(18px,3vh,28px)}.wide .mm .core{font-size:28px}.wide .mm .src{font-size:clamp(18px,3vh,28px)}.wide .mm .chips button{flex:1 1 0;font-size:22px}
+.vw{min-height:30px!important;padding:2px 8px;font-size:13px;white-space:nowrap}header .t{flex:1}
+.wide #app{max-width:1600px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(0,1fr);column-gap:18px;row-gap:10px;padding:12px 24px}
+.wide header{grid-column:1/-1;font-size:22px}.wide .vw{font-size:18px}.wide #app #stage{grid-column:1;grid-row:2/6;min-height:0}.wide #app>.q,.wide #app>.row,.wide #app>#msg,.wide #app>#cards{grid-column:2}.wide #app>#cards{align-self:start;min-height:0;max-height:100%;overflow-y:auto;gap:10px}
+.wide #stage .bub{font-size:clamp(20px,3.6vh,36px);line-height:1.5}.wide .q{font-size:clamp(20px,3.4vh,32px)!important}.wide .q small,.wide .sen small{font-size:.8em!important}.wide .row button{font-size:20px}.wide #app #msg{font-size:20px}
+.wide #app #cards button{font-size:clamp(21px,3.4vh,32px);padding:6px 10px}.wide #app #cards button small{font-size:.9em}
+#art{min-height:100px}#stage{min-height:170px}#cards button{line-height:1.25;padding:4px 8px}#cards{gap:5px}
+#app.ex{gap:5px}.ex #stage{min-height:200px;font-size:16px}.ex .bub{font-size:16px;line-height:1.35;border:0;padding:0}.ex .q{font-size:15px;padding:4px 10px}.ex .q small{font-size:13px}.ex .row button{min-height:36px;padding:2px 8px}.ex #msg{font-size:13px;min-height:0}.ex #cards{gap:4px}.ex #cards button{font-size:14px;line-height:1.2;min-height:38px;padding:2px 6px}.ex #cards button small{font-size:13px}
+header{flex-wrap:nowrap}header .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}header .tm{font-size:14px}header .vw{background:#e2e8f0}
+.wide #app.pl{display:flex;flex-direction:column;max-width:900px}
+.stp{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid #cbd5e1;margin:5px 0;font-weight:700}.stp span{font-size:14px;color:#555}.stp.ok{background:#bbf7d0}
+#app.ex{overflow-y:auto}.exq small{color:#7c2d12}.ps{display:inline}.ps.frame{display:block;margin:3px 0;padding:2px 4px}.ps small{display:block;font-size:13px;font-weight:700;color:#7c2d12}
+.ex #stage p{margin:0 0 8px}.rp td:last-child{font-weight:800}
+.wide #app.pl header,.wide #app.mm header{grid-column:auto}.tt{width:100%;border-collapse:collapse;font-size:12px;background:#fff}.tt th{background:#1e3a8a;color:#fff;padding:3px;font-size:12px;position:sticky;top:0;z-index:1;line-height:1.2}.tt th small,.tt td small{display:block;font-weight:600;font-size:10.5px;line-height:1.1}.tt td{padding:3px 2px;border-bottom:1px solid #cbd5e1;text-align:center;line-height:1.2}.tt td small{color:#7c2d12}
+.tt td.hc{background:#dbeafe}.tt th.hc{background:#ea580c}.tt tr.pk td{background:#fde047}.tt tr.fr td{box-shadow:inset 0 3px 0 #ea580c,inset 0 -3px 0 #ea580c}.tt tr[onclick]{cursor:pointer}
+#cards.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}#cards.g2 button{padding:2px;min-height:0;font-size:13px}#cards.g2 svg{width:100%;height:auto;display:block}
+.stepper{display:flex;align-items:center;gap:6px;background:#fff;border-radius:12px;padding:3px 8px;font-weight:800}.stepper b{flex:1;font-size:17px}.stepper .n{width:36px;text-align:center;font-size:22px}.stepper button{min-height:38px;width:50px;font-size:22px;padding:0}
+.wide .tt{font-size:clamp(15px,2.6vh,22px)}.wide .tt th{font-size:clamp(14px,2.3vh,20px)}.wide .tt th small,.wide .tt td small{font-size:.8em}
+</style></head><body><div id="app"></div><script>const $=s=>document.querySelector(s),mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let V=null;try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{V=null}}catch(e){}
+function say(t){try{speechSynthesis.cancel();if(!V){const v=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));V=v.find(v=>/en[-_]US/i.test(v.lang))||v[0]||null;}
+const u=new SpeechSynthesisUtterance(t.replace(/\([^)]*[\u4e00-\u9fff][^)]*\)/g,''));u.lang='en-US';if(V)u.voice=V;u.rate=.85;speechSynthesis.speak(u);}catch(e){}}
+const ROWS=[[2023,'KOINU','2023-10-02 ~ 2023-10-06','Moderate Intensity'],[2023,'HAIKUI','2023-09-01 ~ 2023-09-05','Moderate Intensity'],[2023,'SAOLA','2023-08-28 ~ 2023-08-31','Intense Intensity'],[2023,'KHANUN','2023-08-01 ~ 2023-08-04','Moderate Intensity'],[2023,'DOKSURI','2023-07-24 ~ 2023-07-28','Moderate Intensity'],[2023,'MAWAR','2023-05-29 ~ 2023-05-31','Moderate Intensity'],[2022,'NESAT','2022-10-15 ~ 2022-10-16','Moderate Intensity'],[2022,'MUIFA','2022-09-11 ~ 2022-09-13','Moderate Intensity'],[2022,'HINNAMNOR','2022-09-02 ~ 2022-09-04','Intense Intensity'],[2021,'KOMPASU','2021-10-10 ~ 2021-10-12','Severe tropical storm'],[2021,'CHANTHU','2021-09-10 ~ 2021-09-13','Intense Intensity'],[2021,'LUPIT','2021-08-04 ~ 2021-08-05','Severe tropical storm'],[2021,'IN-FA','2021-07-21 ~ 2021-07-24','Moderate Intensity'],[2021,'CHOI-WAN','2021-06-03 ~ 2021-06-04','Severe tropical storm']];
+const HEAD=[['Year','年份'],['Typhoon Name','颱風名稱'],['Warning Period (Dates)','警戒期間'],['Intensity near Taiwan','接近台灣時的強度']];
+const IZ={'Moderate Intensity':'中度颱風','Intense Intensity':'強烈颱風','Severe tropical storm':'強烈熱帶風暴'};
+const mo=(m,en,zh)=>({en:`Which typhoons were in ${en} 2023?`,zh:`2023 年${zh}有哪些颱風?(看日期欄的 2023-${m})`,col:2,f:r=>r[2].slice(0,7)==='2023-'+m});
+const CT=[
+ {en:'In 2021, how many typhoons hit Taiwan?',zh:'2021 年有幾個颱風侵襲台灣?(點出 2021 年的每一列)',col:0,f:r=>r[0]===2021},
+ {en:'In 2022, how many typhoons hit Taiwan?',zh:'2022 年有幾個颱風侵襲台灣?(點出 2022 年的每一列)',col:0,f:r=>r[0]===2022},
+ {en:'In 2023, how many typhoons hit Taiwan?',zh:'2023 年有幾個颱風侵襲台灣?(點出 2023 年的每一列)',col:0,f:r=>r[0]===2023},
+ mo('07','July','七月'),mo('08','August','八月'),mo('09','September','九月'),mo('10','October','十月'),
+ {en:'Which typhoons were Moderate Intensity?',zh:'哪些是 Moderate Intensity(中度颱風)?(看最右欄)',col:3,f:r=>r[3]==='Moderate Intensity'}];
+CT[6].after='四個月都數完了:七月 1、八月 2、九月 1、十月 1。最多的是八月,這就是第 33 題!';
+CT[7].after='中度颱風共 8 個,14 個裡面超過一半,這就是第 34 題 D 的意思。';
+const WORDS=[['table','表格'],['typhoon','颱風'],['hit','侵襲'],['year','年份'],['warning period','警戒期間'],['intensity','強度'],['Moderate Intensity','中度颱風'],['Intense Intensity','強烈颱風'],['Severe tropical storm','強烈熱帶風暴'],['month','月份'],['July','七月'],['August','八月'],['September','九月'],['October','十月'],['most','最多'],['total','總共'],['more … than','比……多'],['both','兩者都'],['chart','圖表'],['correctly','正確地']];
+// ---- charts
+const ax=(t)=>`<text x="100" y="10" font-size="9" font-weight="700" text-anchor="middle">${t}</text>`;
+const T9=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" font-size="9" text-anchor="${a}">${t}</text>`;
+function pie(){const v=[[5,'5 (Year 2021)','#fff'],[6,'6 (Year 2022)','#cbd5e1'],[3,'3 (Year 2023)','#334155']],tot=14;let a=-Math.PI/2,s='';const cx=100,cy=66,r=38;
+ for(const [n,l,c] of v){const b=a+n/tot*2*Math.PI,p=(t)=>[cx+r*Math.cos(t),cy+r*Math.sin(t)],[x0,y0]=p(a),[x1,y1]=p(b),m=(a+b)/2;
+  s+=`<path d="M${cx} ${cy}L${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${n/tot>.5?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${c}" stroke="#111" stroke-width="1.5"/>`;
+  const lx=cx+(r+22)*Math.cos(m),ly=cy+(r+14)*Math.sin(m);s+=T9(lx.toFixed(0),ly.toFixed(0),l);a=b;}
+ return ax('Number of Typhoons')+s;}
+function hbar(){let s=ax('Number of Typhoons')+`<path d="M52 18v78h130" fill="none" stroke="#111" stroke-width="1.5"/>`;const v=[[2023,4],[2022,3],[2021,5]];
+ v.forEach(([y,n],i)=>{s+=`<rect x="53" y="${24+i*24}" width="${n*21.5}" height="16" fill="#111"/>`+T9(48,36+i*24,y,'end');});
+ for(let t=0;t<=6;t++)s+=T9(53+t*21.5,108,t);return s+T9(120,118,'Number of Typhoons');}
+function vbar(v){let s=ax('Number of Typhoons')+`<path d="M34 16v82h154" fill="none" stroke="#111" stroke-width="1.5"/>`;
+ for(let t=0;t<=7;t+=1)s+=T9(30,101-t*11.2,t,'end')+`<path d="M34 ${98-t*11.2}h154" stroke="#cbd5e1" stroke-width=".6"/>`;
+ v.forEach((n,i)=>{s+=`<rect x="${48+i*46}" y="${98-n*11.2}" width="28" height="${n*11.2}" fill="#111"/>`+T9(62+i*46,110,2021+i);});return s;}
+function line(v){let s=ax('Number of Typhoons')+`<path d="M34 16v82h154" fill="none" stroke="#111" stroke-width="1.5"/>`;
+ for(let t=0;t<=7;t++)s+=T9(30,101-t*11.2,t,'end')+`<path d="M34 ${98-t*11.2}h154" stroke="#cbd5e1" stroke-width=".6"/>`;
+ const pts=v.map((n,i)=>[62+i*46,98-n*11.2]);s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#2563eb" stroke-width="2"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#2563eb"/>`).join('');
+ return s+[2021,2022,2023].map((y,i)=>T9(62+i*46,110,y)).join('');}
+const sv=b=>`<svg viewBox="0 0 200 122" xmlns="http://www.w3.org/2000/svg" style="background:#fff">${b}</svg>`;
+const CH=[sv(pie()),sv(hbar()),sv(vbar([4,3,6])),sv(line([5,3,6]))];
+const EXQ=[
+ {n:33,q:'Which month has the most typhoons in 2023?',qzh:'2023 年哪個月份有最多颱風?',o:['(A) July','(B) August','(C) September','(D) October'],ozh:['七月','八月','九月','十月'],a:1,cols:[0,2],rows:[0,1,2,3,4,5],tip:'只看 2023 年的列(框起來的),再看日期欄的月份,數每個月有幾個。',why:'2023 年 8 月有 2 個(SAOLA、KHANUN),其他月份各 1 個。'},
+ {n:34,q:'Which of the following statements is true?',qzh:'下列哪一句是對的?',o:['(A) There were a total of six typhoons in 2021.','(B) There were more typhoons in 2022 than in 2021.','(C) Both typhoons MUIFA and LUPIT hit Taiwan in 2022.','(D) Most typhoons were of Moderate Intensity during the three years.'],ozh:['2021 年總共有六個颱風。','2022 年的颱風比 2021 年多。','颱風 MUIFA 和 LUPIT 都在 2022 年侵襲台灣。','這三年大多數颱風是中度颱風。'],a:3,cols:[0,1,3],rows:[0,1,3,4,5,6,7,12],tip:'逐一檢查:A 2021 年有 5 個,不是 6 個。B 2022 年有 3 個,比 2021 年少。C LUPIT 是 2021 年。D 中度颱風有 8 個(框起來的),超過一半。',why:'中度颱風有 8 個,14 個裡面超過一半,所以 D 對。'},
+ {n:35,q:'Which of the following charts shows the data on the table correctly?',qzh:'下列哪一個圖表正確呈現了表格中的資料?',chart:1,o:['A','B','C','D'],a:3,cols:[0],rows:[],tip:'先數每年幾個:2021 = 5、2022 = 3、2023 = 6。再看圖:年份順序和高度都要對。',why:'只有 D 的折線是 5 → 3 → 6。A 年份標錯,B 的 2023 只有 4,C 的 2021 只有 4。'}];
+const NQ=3,NC=CT.length,SEQ=['words',...CT.map((c,i)=>'n'+i),'chart','e0','e1','e2','mock','rep'];
+let who={c:'',n:'',m:''};try{who=JSON.parse(localStorage.getItem('ecigWho'))||who}catch(e){}
+let at='menu',T=0,lk=0,lock=0,armed=false,wv=false,shownW={},cs,es,cv,chs,mk,mqi,mockDone;
+function init(){cs=CT.map(()=>({sel:{},h:0,bad:0,got:0,f:null,msg:''}));es=EXQ.map(()=>({h:0,bad:[],got:0,first:false,msg:''}));cv=[0,0,0];chs={h:0,bad:0,got:0,f:null,msg:''};mk=EXQ.map(()=>null);mqi=0;mockDone=false;wv=false;shownW={};T=0;armed=false;}
+const fmt=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+setInterval(()=>{if(at!=='menu'&&at!=='rep'){T++;const e=$('.tm');if(e)e.textContent='⏱ '+fmt(T);}},1000);
+const wide=()=>document.body.classList.contains('wide');
+const tb=()=>`<button class="vw" onclick="view()" aria-label="切換手機版或投影版">${wide()?'📱':'🖥'}</button>`;
+const hd=t=>`<header><button class="vw" onclick="back()">◀ 上一頁</button><span class="t">${t}</span><span class="tm">⏱ ${fmt(T)}</span>${tb()}<button class="vw" onclick="menu()">☰ 選單</button></header>`;
+function view(){const w=document.body.classList.toggle('wide');try{localStorage.setItem('view',w?'wide':'')}catch(e){}scr(at);}
+try{if(localStorage.getItem('view')==='wide')document.body.classList.add('wide')}catch(e){}
+function scr(id){at=id;if(id==='menu')menuP();else if(id==='words')words();else if(id[0]==='n')count(+id.slice(1));else if(id==='chart')chartP();else if(id[0]==='e')exam(+id.slice(1));else if(id==='mock')mock();else report();}
+function go(id){lk++;lock=0;try{speechSynthesis.cancel()}catch(e){}scr(id);const s=$('.scroll,.sc');if(s&&id!=='mock'&&id[0]!=='e'&&id[0]!=='n')s.scrollTop=0;}
+function nextStep(){const k=SEQ.indexOf(at);go(SEQ[Math.min(k+1,SEQ.length-1)]);}
+function back(){const k=SEQ.indexOf(at);if(k<=0)menu();else go(SEQ[k-1]);}
+function menu(){go('menu');}
+const cDone=()=>cs.every(s=>s.got),eDone=()=>es.every(s=>s.got);
+function menuP(){const A=$('#app');A.className='pl';const st=[['words','① 認識表格',wv?'看過了':'未看',wv],['n0','② 數一數',cs.filter(s=>s.got).length+' / '+NC,cDone()],['chart','③ 畫圖',chs.got?'完成':'未完成',chs.got],['e0','④ 原題 33–35(有提示)',es.filter(s=>s.got).length+' / '+NQ,eDone()],['mock','⑤ 模擬考(沒有提示)',mockDone?'已交卷':'未完成',mockDone],['rep','⑥ 成績單','',false]];
+A.innerHTML=`<header><button class="vw" onclick="location.href='../114統測目錄/'">🏠 首頁</button><span class="t">颱風表格 33–35</span>${tb()}</header><div class="scroll"><label for="c">班級</label><input id="c" value="${esc(who.c)}"><label for="n">座號</label><input id="n" inputmode="numeric" value="${esc(who.n)}"><label for="m">姓名</label><input id="m" value="${esc(who.m)}"><p style="margin:10px 0 2px"><b>流程(可以隨時跳到任何一步)</b></p>${st.map(s=>`<button class="stp ${s[3]?'ok':''}" onclick="jump('${s[0]}')">${s[1]}<span>${s[2]}</span></button>`).join('')}</div><div id="msg"></div><div id="cards"><button class="next" onclick="cont()">${T?'繼續 ▶':'開始 ▶'}</button><button onclick="reset()" style="background:${armed?'#fecaca':'#e2e8f0'}">${armed?'再按一次確認:清除全部重來':'清除重來'}</button></div>`;}
+function who_ok(){const w={c:$('#c').value.trim(),n:$('#n').value.trim(),m:$('#m').value.trim()};if(!w.c||!w.n||!w.m){$('#msg').textContent='請先填班級、座號、姓名';return false;}who=w;try{localStorage.setItem('ecigWho',JSON.stringify(who))}catch(e){}return true;}
+function jump(id){if(who_ok())go(id);}
+function cont(){if(!who_ok())return;go(!wv?'words':!cDone()?'n'+cs.findIndex(s=>!s.got):!chs.got?'chart':!eDone()?'e'+es.findIndex(s=>!s.got):!mockDone?'mock':'rep');}
+function reset(){if(!armed){armed=true;menuP();return;}init();go('menu');}
+const HN=['💡 提示 1:看中文','💡 提示 2:標出要看的欄位','💡 提示 3:框出要數的列','提示都打開了'];
+function tbl(o){const hc=c=>o.h>=2&&o.col&&o.col.includes(c)?'hc':'';
+ return `<table class="tt"><tr>${HEAD.map((h,c)=>`<th class="${hc(c)}">${h[0]}${o.h>=1?`<small>${h[1]}</small>`:''}</th>`).join('')}</tr>${ROWS.map((r,i)=>`<tr class="${o.sel&&o.sel[i]?'pk':''} ${o.frame&&o.frame.includes(i)?'fr':''}" ${o.tap?`onclick="tog(${i})"`:''}>${r.map((v,c)=>`<td class="${hc(c)}">${v}${c===3&&o.h>=1?`<small>${IZ[v]}</small>`:''}</td>`).join('')}</tr>`).join('')}</table>`;}
+function words(){wv=true;const A=$('#app');A.className='pl';const y=$('.voc')?$('.voc').scrollTop:0;A.innerHTML=hd('認識表格')+`<div id="msg">點一下:聽發音、看中文</div><div class="scroll voc">${WORDS.map((w,j)=>`<div class="card"><button onclick="shownW[${j}]=!shownW[${j}];say(WORDS[${j}][0]);words()">🔊 ${w[0]}${shownW[j]?'　<span class="zh">'+w[1]+'</span>':''}</button></div>`).join('')}</div><div id="cards"><button class="next" onclick="nextStep()">開始數颱風 ▶</button></div>`;if($('.voc'))$('.voc').scrollTop=y;}
+// ---- count rounds
+const cnt=s=>Object.keys(s.sel).filter(k=>s.sel[k]).length;
+function count(i){const A=$('#app');A.className='ex';const t=CT[i],s=cs[i],y=$('.sc')?$('.sc').scrollTop:0,fr=s.h>=3?ROWS.map((r,x)=>t.f(r)?x:-1).filter(x=>x>=0):[];
+A.innerHTML=hd(`數一數 ${i+1}/${NC}`)+`<div id="stage" class="sc">${tbl({h:s.h,col:[t.col],sel:s.sel,frame:fr,tap:!s.got})}</div><div class="q">${t.en}${s.h>=1?`<small>${t.zh}</small>`:''}</div><div class="row"><button onclick="say(CT[${i}].en)">🔊 聽題目</button><button class="hint" style="flex:2" onclick="hint()" ${s.h>=3||s.got?'disabled':''}>${s.got?'✅ 完成':HN[s.h]}</button></div><div id="msg">${s.msg||'點表格的列,把符合的都選起來(已選 '+cnt(s)+' 個)'}</div><div id="cards">${s.got?`<button class="next" onclick="nextStep()">${i<NC-1?'下一題 ▶':'畫圖 ▶'}</button>`:`<button class="next" onclick="chk()" ${lock?'disabled':''}>數好了 ✓(已選 ${cnt(s)} 個)</button>`}</div>`;
+$('.sc').scrollTop=y;}
+function tog(r){const i=+at.slice(1),s=cs[i];if(s.got||lock)return;s.sel[r]=!s.sel[r];s.msg='';count(i);}
+function chk(){const i=+at.slice(1),t=CT[i],s=cs[i];if(s.got||lock)return;if(!cnt(s)){s.msg='先點表格的列,再按「數好了」';count(i);return;}
+ const want=ROWS.map((r,x)=>t.f(r)?x:-1).filter(x=>x>=0),miss=want.filter(x=>!s.sel[x]).length,extra=ROWS.map((r,x)=>s.sel[x]&&!t.f(r)?x:-1).filter(x=>x>=0).length;
+ if(!miss&&!extra){s.got=1;s.f=s.bad>1?2:(s.h>0||s.bad)?1:0;s.msg=`數對了!共 ${want.length} 個:${want.map(x=>ROWS[x][1]).join('、')}。`+(t.after?' '+t.after:'');say(want.length+'');count(i);return;}
+ s.bad++;s.h=Math.min(3,s.h+1);s.msg='還沒對:'+(miss?`少選了 ${miss} 個`:'')+(miss&&extra?'、':'')+(extra?`多選了 ${extra} 個`:'')+'。看提示再試一次';if(wide()){count(i);return;}lock=3;ctick(i,++lk);}
+function ctick(i,t){if(t!==lk||at!=='n'+i)return;const s=cs[i];if(lock>0){s.msg=`不對喔。先看提示,${lock} 秒後再選`;count(i);setTimeout(()=>{lock--;ctick(i,t)},1000);}else{s.msg='再選一次';count(i);}}
+function hint(){if(at[0]==='n'){const s=cs[+at.slice(1)];if(s.h<3){s.h++;count(+at.slice(1));fx();}}else if(at==='chart'){if(chs.h<3){chs.h++;if(chs.h>=3)cv=[5,3,6];chartP();}}else{const s=es[+at.slice(1)];if(s.h<3){s.h++;exam(+at.slice(1));fx();}}}
+function fx(){const f=$('tr.fr')||$('.tt .hc');if(f)f.scrollIntoView({block:'nearest'});}
+// ---- chart building
+function barsSVG(v){let s=`<path d="M40 14v106h250" fill="none" stroke="#111" stroke-width="2.5"/>`;for(let t=0;t<=7;t++)s+=`<text x="34" y="${124-t*15+4}" font-size="11" text-anchor="end">${t}</text><path d="M40 ${120-t*15}h250" stroke="#cbd5e1" stroke-width="1"/>`;
+ v.forEach((n,i)=>{s+=`<rect x="${68+i*76}" y="${120-n*15}" width="44" height="${n*15}" fill="#2563eb" stroke="#111" stroke-width="2.5"/><text x="${90+i*76}" y="${116-n*15}" font-size="16" font-weight="800" text-anchor="middle">${n||''}</text><text x="${90+i*76}" y="142" font-size="13" font-weight="800" text-anchor="middle">${2021+i}</text>`;});
+ return `<svg viewBox="0 0 300 148" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto"><text x="150" y="10" font-size="11" font-weight="800" text-anchor="middle">Number of Typhoons</text>${s}</svg>`;}
+function chartP(){const A=$('#app');A.className='ex';const s=chs;
+A.innerHTML=hd('畫圖')+`<div id="stage" class="sc">${barsSVG(cv)}</div><div class="q">Set the number of typhoons for each year.${s.h>=1?'<small>把每一年的颱風數量調成對的數字,圖就會長出來。</small>':''}</div><div class="row"><button class="hint" style="flex:1" onclick="hint()" ${s.h>=3||s.got?'disabled':''}>${s.got?'✅ 完成':['💡 提示 1:看中文','💡 提示 2:看你剛剛數的','💡 提示 3:幫我填好','提示都打開了'][s.h]}</button></div><div id="msg">${s.msg||(s.h>=2?'你剛剛數過:2021 → 5 個、2022 → 3 個、2023 → 6 個':'用 − 和 ＋ 調整每一年的數字')}</div><div id="cards">${[0,1,2].map(k=>`<div class="stepper"><b>${2021+k}</b><button onclick="cvs(${k},-1)" ${s.got||lock?'disabled':''}>−</button><span class="n">${cv[k]}</span><button onclick="cvs(${k},1)" ${s.got||lock?'disabled':''}>＋</button></div>`).join('')}${s.got?'<button class="next" onclick="nextStep()">原題 33–35 ▶</button>':`<button class="next" onclick="chkChart()" ${lock?'disabled':''}>畫好了 ✓</button>`}</div>`;}
+function cvs(k,d){if(chs.got||lock)return;cv[k]=Math.max(0,Math.min(7,cv[k]+d));chs.msg='';chartP();}
+function chkChart(){const s=chs;if(s.got||lock)return;if(cv[0]===5&&cv[1]===3&&cv[2]===6){s.got=1;s.f=s.bad>1?2:(s.h>0||s.bad)?1:0;s.msg='畫對了!等一下第 35 題,就是找跟這張一樣的圖。';chartP();return;}
+ s.bad++;s.h=Math.min(3,s.h+1);if(s.h>=3)cv=[5,3,6];s.msg='有的年份不對。回去看你數的:2021、2022、2023 各幾個?';if(wide()){chartP();return;}lock=3;chtick(++lk);}
+function chtick(t){if(t!==lk||at!=='chart')return;if(lock>0){chs.msg=`不對喔。先看提示,${lock} 秒後再調`;chartP();setTimeout(()=>{lock--;chtick(t)},1000);}else{chs.msg='再調一次';chartP();}}
+// ---- original questions
+function optBtn(q,j,sel,dis,cls,fn,s){return q.chart?`<button class="${cls}" ${dis} onclick="${fn}(${j})"><b>(${'ABCD'[j]})</b>${CH[j]}</button>`:`<button class="${cls}" ${dis} onclick="${fn}(${j})" style="font-size:15px">${q.o[j]}${s&&s.h>=1?`<small>${q.ozh[j]}</small>`:''}</button>`;}
+function exam(k){const A=$('#app');A.className='ex';const q=EXQ[k],s=es[k],y=$('.sc')?$('.sc').scrollTop:0;
+A.innerHTML=hd(`原題 ${q.n}(${k+1}/${NQ})`)+`<div id="stage" class="sc">${tbl({h:s.h,col:q.cols,frame:s.h>=3?q.rows:[]})}</div><div class="q exq">${q.n}. ${q.q}${s.h>=1?`<small>${q.qzh}</small>`:''}${s.h>=3?`<small>💡 ${q.tip}</small>`:''}</div><div class="row"><button onclick="say(EXQ[${k}].q)">🔊 聽題目</button><button class="hint" style="flex:2" onclick="hint()" ${s.h>=3||s.got?'disabled':''}>${s.got?'✅ 完成':HN[s.h]}</button></div><div id="msg">${s.msg||'先看題目,再到表格找答案'}</div><div id="cards" class="${q.chart?'g2':''}">${q.o.map((o,j)=>optBtn(q,j,0,s.got||s.bad.includes(j)||lock?'disabled':'',(s.got&&j===q.a?'right ':'')+(s.bad.includes(j)?'no':''),'xp',s)).join('')}${s.got?`<button class="next" style="grid-column:1/-1" onclick="nextStep()">${k<NQ-1?'下一題 ▶':'模擬考(沒有提示) ▶'}</button>`:''}</div>`;
+$('.sc').scrollTop=y;}
+function xp(j){const k=+at.slice(1),q=EXQ[k],s=es[k];if(s.got||lock||s.bad.includes(j))return;
+ if(j===q.a){s.got=1;s.first=s.bad.length===0;s.f=s.bad.length>1?2:(s.h>1||s.bad.length)?1:0;s.msg='答對了!'+q.why;exam(k);return;}
+ s.bad.push(j);s.h=Math.min(3,s.h+1);s.msg='再看一次標出來的欄位和框起來的列';if(wide()){exam(k);return;}lock=3;xtick(k,++lk);}
+function xtick(k,t){if(t!==lk||at!=='e'+k)return;const s=es[k];if(lock>0){s.msg=`不對喔。先看提示,${lock} 秒後再選`;exam(k);setTimeout(()=>{lock--;xtick(k,t)},1000);}else{s.msg='再選一次';exam(k);}}
+function mock(){const A=$('#app');A.className='ex';const q=EXQ[mqi],y=$('.sc')?$('.sc').scrollTop:0,all=mk.every(x=>x!==null);
+A.innerHTML=hd(`模擬考 ${q.n}(${mqi+1}/${NQ})`)+`<div id="stage" class="sc">${tbl({h:0})}</div><div class="q exq">${q.n}. ${q.q}</div><div class="row"><button onclick="mq(-1)" ${mqi?'':'disabled'}>◀ 上一題</button><button onclick="mq(1)" ${mqi<NQ-1?'':'disabled'}>下一題 ▶</button></div><div id="msg">${mockDone?'已交卷,可以再改再交':'沒有提示,像真的考試。全部答完才能交卷'}</div><div id="cards" class="${q.chart?'g2':''}">${q.o.map((o,j)=>optBtn(q,j,0,'',mk[mqi]===j?'sel':'','mp',null)).join('')}${all?'<button class="next" style="grid-column:1/-1" onclick="submit()">交卷看成績 ▶</button>':''}</div>`;$('.sc').scrollTop=y;}
+function mp(j){mk[mqi]=j;if(mqi<NQ-1&&mk[mqi+1]===null)mqi++;mock();}
+function mq(d){mqi+=d;mock();}
+function submit(){mockDone=true;go('rep');}
+function report(){const A=$('#app');A.className='pl';const d=new Date(),fl=[0,1,2].map(n=>cs.filter(s=>s.f===n).length),first=es.filter(s=>s.first).length,ms=mockDone?EXQ.filter((q,k)=>mk[k]===q.a).length:null;
+try{localStorage.setItem('typhoonRes:'+who.c+'|'+who.n+'|'+who.m,JSON.stringify({first,ms,T,t:Date.now()}))}catch(e){}
+A.innerHTML=hd('成績單')+`<div class="scroll rp"><b>颱風表格 33–35</b><br><b>${esc(who.c)}　${esc(who.n)} 號　${esc(who.m)}</b><br>${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}　總用時 ${fmt(T)}
+<div class="big">模擬考 ${ms===null?'尚未做':ms+' / '+NQ}</div><table><tr><td>數一數(🌟/🌀/💨)</td><td>${fl[0]} / ${fl[1]} / ${fl[2]}(共 ${NC} 題,完成 ${cs.filter(s=>s.got).length})</td></tr><tr><td>畫圖</td><td>${chs.got?'完成':'未完成'}</td></tr><tr><td>原題有提示:一次答對</td><td>${first} / ${NQ}(完成 ${es.filter(s=>s.got).length})</td></tr><tr><td>原題沒提示(模擬考)</td><td>${ms===null?'尚未做':ms+' / '+NQ}</td></tr></table>
+${mockDone?`<p>${EXQ.map((q,k)=>(mk[k]===q.a?'✅ ':'❌ ')+q.n).join('　')}</p>`:'<p>還沒交卷:按「選單」→「⑤ 模擬考」。</p>'}<p>🌟 沒用提示一次對　🌀 用了提示　💨 錯兩次以上<br>請截圖這一頁給老師。</p></div><div id="cards"><button class="next" onclick="mockRe()">模擬考再做一次</button><button onclick="menu()">回選單</button></div>`;}
+function mockRe(){mk=EXQ.map(()=>null);mqi=0;mockDone=false;go('mock');}
+init();menuP();
+</script></body></html>
