@@ -48,8 +48,13 @@ header{flex-wrap:nowrap}header .t{overflow:hidden;text-overflow:ellipsis;white-s
 </style></head><body><div id="app"></div><script>const $=s=>document.querySelector(s),mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let V=null;try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{V=null}}catch(e){}
-function say(t){try{speechSynthesis.cancel();if(!V){const v=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));V=v.find(v=>/en[-_]US/i.test(v.lang))||v[0]||null;}
-const u=new SpeechSynthesisUtterance(t.replace(/\([^)]*[\u4e00-\u9fff][^)]*\)/g,''));u.lang='en-US';if(V)u.voice=V;u.rate=.85;speechSynthesis.speak(u);}catch(e){}}
+const __AND=/Android/i.test(navigator.userAgent);let __ct=0;
+function __cx(){try{speechSynthesis.cancel();}catch(e){}__ct=Date.now();}
+function __sp(u){const go=()=>{try{speechSynthesis.resume();speechSynthesis.speak(u);}catch(e){}};
+u.onerror=function(ev){if(u.__r)return;u.__r=1;if(ev&&ev.error&&/canceled|interrupted/.test(ev.error))return;const n=new SpeechSynthesisUtterance(u.text);n.lang='en';n.rate=u.rate;n.__r=1;setTimeout(()=>{try{speechSynthesis.speak(n)}catch(e){}},150);};
+setTimeout(go,Math.max(0,150-(Date.now()-__ct)));}
+function say(t){try{__cx();if(!V){const v=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));V=v.find(v=>/en[-_]US/i.test(v.lang))||v[0]||null;}
+const u=new SpeechSynthesisUtterance(t.replace(/\([^)]*[\u4e00-\u9fff][^)]*\)/g,''));u.lang='en-US';if(V&&!__AND)u.voice=V;u.rate=.85;__sp(u);}catch(e){}}
 const ROWS=[[2023,'KOINU','2023-10-02 ~ 2023-10-06','Moderate Intensity'],[2023,'HAIKUI','2023-09-01 ~ 2023-09-05','Moderate Intensity'],[2023,'SAOLA','2023-08-28 ~ 2023-08-31','Intense Intensity'],[2023,'KHANUN','2023-08-01 ~ 2023-08-04','Moderate Intensity'],[2023,'DOKSURI','2023-07-24 ~ 2023-07-28','Moderate Intensity'],[2023,'MAWAR','2023-05-29 ~ 2023-05-31','Moderate Intensity'],[2022,'NESAT','2022-10-15 ~ 2022-10-16','Moderate Intensity'],[2022,'MUIFA','2022-09-11 ~ 2022-09-13','Moderate Intensity'],[2022,'HINNAMNOR','2022-09-02 ~ 2022-09-04','Intense Intensity'],[2021,'KOMPASU','2021-10-10 ~ 2021-10-12','Severe tropical storm'],[2021,'CHANTHU','2021-09-10 ~ 2021-09-13','Intense Intensity'],[2021,'LUPIT','2021-08-04 ~ 2021-08-05','Severe tropical storm'],[2021,'IN-FA','2021-07-21 ~ 2021-07-24','Moderate Intensity'],[2021,'CHOI-WAN','2021-06-03 ~ 2021-06-04','Severe tropical storm']];
 const HEAD=[['Year','年份'],['Typhoon Name','颱風名稱'],['Warning Period (Dates)','警戒期間'],['Intensity near Taiwan','接近台灣時的強度']];
 const IZ={'Moderate Intensity':'中度颱風','Intense Intensity':'強烈颱風','Severe tropical storm':'強烈熱帶風暴'};
