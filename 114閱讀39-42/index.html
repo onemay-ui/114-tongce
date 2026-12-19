@@ -49,8 +49,13 @@ const w99=n=>n<20?W1[n]:TY[Math.floor(n/10)]+(n%10?'-'+W1[n%10]:'');
 const yr=y=>{const a=Math.floor(y/100),b=y%100;if(y>=2000&&y<2010)return 'two thousand'+(b?' '+W1[b]:'');return w99(a)+' '+(b===0?'hundred':b<10?'oh '+W1[b]:w99(b));};
 const EN=[[/\b(1[0-9]|20)(\d\d)s\b/g,(m,a,b)=>yr(+(a+b)).replace(/y$/,'ies')],[/\b(1[0-9]|20)\d\d\b/g,m=>yr(+m)],...(CFG.say||[]).map(x=>[new RegExp(x[0],'g'),x[1]]),[/\([^)]*[\u4e00-\u9fff][^)]*\)/g,''],[/→/g,', '],[/&/g,'and']];
 const clean=t=>t.replace(/\{\d\|([^}]*)\}/g,'$1');
-function say(t){try{speechSynthesis.cancel();if(!V){const v=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));V=v.find(v=>/en[-_]US/i.test(v.lang))||v[0]||null;}
-const s=EN.reduce((a,[r,w])=>a.replace(r,w),clean(t));for(const p of s.match(/(?:[^.!?]|\.(?=\d))+[.!?”]*/g)||[]){const u=new SpeechSynthesisUtterance(p.trim());u.lang='en-US';if(V)u.voice=V;u.rate=.85;speechSynthesis.speak(u);}}catch(e){}}
+const __AND=/Android/i.test(navigator.userAgent);let __ct=0;
+function __cx(){try{speechSynthesis.cancel();}catch(e){}__ct=Date.now();}
+function __sp(u){const go=()=>{try{speechSynthesis.resume();speechSynthesis.speak(u);}catch(e){}};
+u.onerror=function(ev){if(u.__r)return;u.__r=1;if(ev&&ev.error&&/canceled|interrupted/.test(ev.error))return;const n=new SpeechSynthesisUtterance(u.text);n.lang='en';n.rate=u.rate;n.__r=1;setTimeout(()=>{try{speechSynthesis.speak(n)}catch(e){}},150);};
+setTimeout(go,Math.max(0,150-(Date.now()-__ct)));}
+function say(t){try{__cx();if(!V){const v=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));V=v.find(v=>/en[-_]US/i.test(v.lang))||v[0]||null;}
+const s=EN.reduce((a,[r,w])=>a.replace(r,w),clean(t));for(const p of s.match(/(?:[^.!?]|\.(?=\d))+[.!?”]*/g)||[]){const u=new SpeechSynthesisUtterance(p.trim());u.lang='en-US';if(V&&!__AND)u.voice=V;u.rate=.85;__sp(u);}}catch(e){}}
 const N=PANELS.length,SEQ=['map',...PANELS.map((p,i)=>'c'+i),'voc',...EXQ.map((q,k)=>'e'+k),'mock','rep'];
 let who={c:'',n:'',m:''};try{who=JSON.parse(localStorage.getItem('ecigWho'))||who}catch(e){}
 let at='menu',T=0,lk=0,lock=0,armed=false,mmPeek=0,vscore=null,vq=[],vi=0,shownW={},mk=[null,null,null,null],mqi=0,mockDone=false,mkT=null;
